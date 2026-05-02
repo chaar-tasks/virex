@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX — Checkout</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/checkout.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body class="checkout-page">
+
+  <div class="checkout-layout">
+
+    <!-- LEFT: Form -->
+    <div class="checkout-left">
+
+      <a href="index.html" class="checkout-logo">
+        <img src="assets/images/imgi_1_virex-logo.png.jpg" alt="VIREX" />
+      </a>
+
+      <!-- Contact -->
+      <div class="checkout-section">
+        <h2 class="checkout-section-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact
+        </h2>
+        <div class="form-field">
+          <input type="email" placeholder="Email (optional)" />
+        </div>
+        <label class="checkout-checkbox">
+          <input type="checkbox" />
+          <span>Receive news and updates</span>
+        </label>
+      </div>
+
+      <!-- Delivery -->
+      <div class="checkout-section">
+        <h2 class="checkout-section-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Delivery
+        </h2>
+
+        <div class="form-field">
+          <input type="text" value="Egypt" disabled class="field-disabled" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field"><input type="text" placeholder="First Name" /></div>
+          <div class="form-field"><input type="text" placeholder="Last Name" /></div>
+        </div>
+
+        <div class="form-field">
+          <input type="text" placeholder="Address" />
+        </div>
+
+        <div class="form-field">
+          <input type="text" placeholder="Apartment, suite, etc. (optional)" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <select>
+              <option value="" disabled selected>Select City</option>
+              <option>Cairo</option>
+              <option>Alexandria</option>
+              <option>Giza</option>
+              <option>Sharm El-Sheikh</option>
+              <option>Hurghada</option>
+              <option>Luxor</option>
+              <option>Aswan</option>
+              <option>Mansoura</option>
+              <option>Tanta</option>
+              <option>Zagazig</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <input type="text" placeholder="Postal Code (optional)" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <input type="tel" placeholder="Phone" />
+        </div>
+
+        <label class="checkout-checkbox">
+          <input type="checkbox" />
+          <span>Save this information for next time</span>
+        </label>
+
+        <div class="shipping-method">
+          <label class="shipping-option selected">
+            <div class="shipping-option-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <div>
+                <p>Standard Shipping (3–5 Working days)</p>
+                <small>Select your city to calculate shipping</small>
+              </div>
+            </div>
+            <span class="shipping-price">—</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="checkout-section">
+        <h2 class="checkout-section-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Payment
+        </h2>
+        <label class="payment-option selected">
+          <div class="payment-option-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Cash on Delivery (COD)
+          </div>
+          <div class="radio-dot active"></div>
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <div class="checkout-submit">
+        <button class="btn-complete-order">COMPLETE ORDER →</button>
+      </div>
+
+      <div class="checkout-footer-links">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+        <a href="#">Cancellation</a>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Branding + Order Summary -->
+    <div class="checkout-right">
+
+      <div class="checkout-right-top">
+        <h1 class="checkout-brand-title">VIREX</h1>
+        <p class="checkout-brand-sub">Premium Streetwear</p>
+      </div>
+
+      <div class="order-summary">
+        <p class="order-summary-title">Order Summary</p>
+        <p class="order-summary-count">1 item in your cart</p>
+
+        <div class="order-item">
+          <div class="order-item-img">
+            <img src="assets/images/imgi_2_sj2onvheigcwdsygfwto.png" alt="Product" />
+            <span class="order-item-qty">1</span>
+          </div>
+          <div class="order-item-info">
+            <p class="order-item-name">Long Sleeve "Pretty" Oversized Tee — White</p>
+            <p class="order-item-variant">S / White</p>
+          </div>
+          <span class="order-item-price">EGP 679</span>
+        </div>
+
+        <!-- Discount code -->
+        <div class="discount-row">
+          <input type="text" id="discount-code-input" placeholder="Discount code" class="discount-input" />
+          <button class="discount-apply-btn" onclick="applyDiscount()">Apply</button>
+        </div>
+        <div id="discount-msg" style="font-size:11px;margin-top:-6px;margin-bottom:10px;display:none;"></div>
+
+        <!-- Referral code -->
+        <div class="discount-row">
+          <input type="text" id="referral-code-input" placeholder="Referral code (optional)" class="discount-input" />
+          <button class="discount-apply-btn" onclick="applyReferral()">Apply</button>
+        </div>
+        <div id="referral-msg" style="font-size:11px;margin-top:-6px;margin-bottom:10px;display:none;"></div>
+
+        <div class="order-totals">
+          <div class="order-total-row">
+            <span>Subtotal</span>
+            <span id="subtotal-display">EGP 679</span>
+          </div>
+          <div class="order-total-row">
+            <span>Shipping</span>
+            <span class="shipping-calc">EGP 0</span>
+          </div>
+          <div class="order-total-row total">
+            <span>Total</span>
+            <span id="total-display">EGP 679</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const DISCOUNTS = { 'VIREX20': 20, 'WELCOME10': 10, 'SAVE100': 100, 'FLASH50': 50 };
+    const REFERRALS = { 'AHMED10': 'Ahmed M.', 'SARA20': 'Sara K.', 'OMAR15': 'Omar H.' };
+
+    let discountApplied = 0;
+    let referralApplied = false;
+    const BASE = 679;
+
+    function updateTotal() {
+      let total = BASE - discountApplied - (referralApplied ? 50 : 0);
+      document.getElementById('total-display').textContent = 'EGP ' + Math.max(0, total);
+    }
+
+    function applyDiscount() {
+      const code = document.getElementById('discount-code-input').value.trim().toUpperCase();
+      const msg = document.getElementById('discount-msg');
+      msg.style.display = 'block';
+      if (DISCOUNTS[code]) {
+        const val = DISCOUNTS[code];
+        discountApplied = val < 100 ? Math.round(BASE * val / 100) : val;
+        msg.style.color = '#22c55e';
+        msg.textContent = '✓ Code "' + code + '" applied — ' + (val < 100 ? val + '% off' : 'EGP ' + val + ' off');
+        updateTotal();
+      } else {
+        msg.style.color = '#e53e3e';
+        msg.textContent = '✗ Invalid or expired code.';
+      }
+    }
+
+    function applyReferral() {
+      const code = document.getElementById('referral-code-input').value.trim().toUpperCase();
+      const msg = document.getElementById('referral-msg');
+      msg.style.display = 'block';
+      if (REFERRALS[code]) {
+        referralApplied = true;
+        msg.style.color = '#22c55e';
+        msg.textContent = '✓ Referral from ' + REFERRALS[code] + ' — EGP 50 off!';
+        updateTotal();
+      } else {
+        msg.style.color = '#e53e3e';
+        msg.textContent = '✗ Invalid referral code.';
+      }
+    }
+  </script>
+  <script src="assets/js/intro.js"></script>
+  <script>
+    (function() {
+      var btn = document.getElementById('burger-btn');
+      var nav = document.getElementById('mobile-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        btn.classList.toggle('open');
+        nav.classList.toggle('open');
+        document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+      });
+      // close on link click
+      nav.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          btn.classList.remove('open');
+          nav.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script></body>
+</html>

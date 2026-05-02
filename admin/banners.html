@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Banners</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    .banners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .banner-card { background: var(--navy-card); border: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .banner-card.inactive { opacity: 0.55; }
+    .banner-card-header { display: flex; align-items: center; justify-content: space-between; }
+    .banner-type { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 10px; background: rgba(255,255,255,0.06); color: var(--gold); border: 1px solid rgba(232,212,162,0.2); }
+    .banner-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .banner-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+    .banner-preview { height: 72px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+    .banner-preview span { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+    .banner-actions { display: flex; align-items: center; justify-content: space-between; }
+    .banner-status { font-size: 11px; font-weight: 700; }
+    .banner-status.active { color: var(--green); }
+    .banner-status.inactive { color: var(--gray); }
+    .toggle-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; gap: 8px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track { width: 36px; height: 20px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); position: relative; transition: background 0.2s; flex-shrink: 0; }
+    .toggle-switch input:checked + .toggle-track { background: var(--green); border-color: var(--green); }
+    .toggle-thumb { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: #fff; transition: left 0.2s; }
+    .toggle-switch input:checked + .toggle-track .toggle-thumb { left: 18px; }
+    /* Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; }
+    .modal-bg.open { display: flex; align-items: center; justify-content: center; }
+    .modal-box { background: var(--navy-card); border: 1px solid var(--border); width: 520px; max-width: calc(100vw - 32px); max-height: 90vh; overflow-y: auto; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--border); background: var(--navy-card); }
+    .modal-head h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); }
+    .modal-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; background: var(--navy-card); }
+    .field label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--white); font-size: 13px; font-family: var(--font); outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+    .field select option { background: #0d1b2e; }
+    .field textarea { resize: vertical; min-height: 60px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .modal-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid var(--border); background: var(--navy-card); }
+    .preview-box { height: 60px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); margin-top: 8px; transition: background 0.2s; }
+    .preview-box span { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search banners..." id="search-input" />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" id="notif-btn" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot" id="notif-dot"></span>
+        </button>
+        <!-- NOTIFICATION DROPDOWN -->
+        <div class="notif-dropdown" id="notif-dropdown">
+          <div class="notif-header">
+            <span>Notifications</span>
+            <button onclick="clearNotifs()" style="font-size:11px;color:var(--gray);background:none;border:none;cursor:pointer;">Mark all read</button>
+          </div>
+          <div class="notif-list" id="notif-list"></div>
+        </div>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Banners &amp; Promotions</h1>
+          <p class="page-sub">Manage banners — changes reflect live on the frontend.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-add" onclick="openAddModal()">+ Add Banner</button>
+        </div>
+      </div>
+
+      <!-- LOCATION LEGEND -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+        <span style="font-size:11px;color:var(--gray);display:flex;align-items:center;gap:6px;">
+          <span style="width:10px;height:10px;background:#e53e3e;display:inline-block;"></span> Promo Bar (top of page)
+        </span>
+        <span style="font-size:11px;color:var(--gray);display:flex;align-items:center;gap:6px;">
+          <span style="width:10px;height:10px;background:var(--gold);display:inline-block;"></span> Hero Banner (homepage)
+        </span>
+        <span style="font-size:11px;color:var(--gray);display:flex;align-items:center;gap:6px;">
+          <span style="width:10px;height:10px;background:#3b82f6;display:inline-block;"></span> Category Banner (collection pages)
+        </span>
+      </div>
+
+      <div class="banners-grid" id="banners-grid"></div>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Add Banner</h3>
+        <button onclick="closeModal()" style="background:none;border:none;color:var(--gray);cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" />
+        <div class="field">
+          <label>Banner Type</label>
+          <select id="f-type" onchange="updatePreview()">
+            <option value="promo">Promo Bar (top sticky bar)</option>
+            <option value="hero">Hero Banner (homepage full-width)</option>
+            <option value="category">Category Banner (collection page)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Title</label>
+            <input type="text" id="f-title" placeholder="e.g. FLASH SALE — 30% OFF" oninput="updatePreview()" />
+          </div>
+          <div class="field">
+            <label>Subtitle</label>
+            <input type="text" id="f-subtitle" placeholder="e.g. Use code VIREX30" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>CTA Button Text</label>
+            <input type="text" id="f-cta" placeholder="e.g. SHOP NOW" />
+          </div>
+          <div class="field">
+            <label>CTA Link</label>
+            <input type="text" id="f-link" placeholder="e.g. oversized-tees.html" />
+          </div>
+        </div>
+        <div class="field" id="field-page" style="display:none;">
+          <label>Target Page (for category banners)</label>
+          <select id="f-page">
+            <option value="oversized-tees">Oversized Tees</option>
+            <option value="womens">Women's Long Sleeves</option>
+            <option value="all">All Pages</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Background Color</label>
+          <input type="color" id="f-color" value="#e53e3e" oninput="updatePreview()" style="height:40px;padding:4px 8px;cursor:pointer;" />
+        </div>
+        <div class="field">
+          <label>Preview</label>
+          <div class="preview-box" id="preview-box" style="background:#e53e3e;">
+            <span id="preview-text">BANNER PREVIEW</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-secondary" onclick="closeModal()" style="color: white;">Cancel</button>
+        <button class="btn-add" onclick="saveBannerForm()" style="color: white;">Save Banner</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/banners.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    var editingId = null;
+
+    var TYPE_COLORS = { promo: '#e53e3e', hero: '#0d1b2e', category: '#112240' };
+    var TYPE_LABELS = { promo: 'Promo Bar', hero: 'Hero Banner', category: 'Category' };
+    var TYPE_LOCATION = {
+      promo: 'Top sticky bar — visible on all pages',
+      hero: 'Homepage hero section',
+      category: 'Collection page header'
+    };
+
+    function renderBanners() {
+      var banners = getBanners();
+      var q = document.getElementById('search-input').value.toLowerCase();
+      if (q) banners = banners.filter(function(b) { return b.title.toLowerCase().includes(q) || b.type.includes(q); });
+      var grid = document.getElementById('banners-grid');
+      if (!banners.length) { grid.innerHTML = '<p style="color:var(--gray);font-size:13px;">No banners found.</p>'; return; }
+      grid.innerHTML = banners.map(function(b) {
+        var previewBg = b.color || TYPE_COLORS[b.type] || '#112240';
+        var textColor = b.type === 'promo' ? '#ffe066' : 'var(--gold)';
+        return '<div class="banner-card' + (b.active ? '' : ' inactive') + '" id="card-' + b.id + '">' +
+          '<div class="banner-card-header">' +
+            '<span class="banner-type">' + (TYPE_LABELS[b.type] || b.type) + '</span>' +
+            '<label class="toggle-switch" title="Toggle active">' +
+              '<input type="checkbox"' + (b.active ? ' checked' : '') + ' onchange="handleToggle(\'' + b.id + '\', this.checked)" />' +
+              '<span class="toggle-track"><span class="toggle-thumb"></span></span>' +
+            '</label>' +
+          '</div>' +
+          '<div>' +
+            '<div class="banner-title">' + b.title + '</div>' +
+            '<div class="banner-desc">' + (b.subtitle || '') + '</div>' +
+            '<div class="banner-desc" style="margin-top:4px;color:rgba(255,255,255,0.3);">' + (TYPE_LOCATION[b.type] || '') + '</div>' +
+          '</div>' +
+          '<div class="banner-preview" style="background:' + previewBg + ';">' +
+            '<span style="color:' + textColor + ';">' + b.title + '</span>' +
+          '</div>' +
+          '<div class="banner-actions">' +
+            '<span class="banner-status ' + (b.active ? 'active' : 'inactive') + '">' + (b.active ? '● Active' : '● Inactive') + '</span>' +
+            '<div class="table-actions">' +
+              '<button class="btn-icon-edit" title="Edit" onclick="openEditModal(\'' + b.id + '\')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+              '<button class="btn-icon-del" title="Delete" onclick="handleDelete(\'' + b.id + '\')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function handleToggle(id, active) {
+      toggleBanner(id, active);
+      renderBanners();
+    }
+
+    function handleDelete(id) {
+      if (!confirm('Delete this banner? It will be removed from the frontend.')) return;
+      deleteBanner(id);
+      renderBanners();
+    }
+
+    function openAddModal() {
+      editingId = null;
+      document.getElementById('modal-title').textContent = 'Add Banner';
+      document.getElementById('edit-id').value = '';
+      document.getElementById('f-type').value = 'promo';
+      document.getElementById('f-title').value = '';
+      document.getElementById('f-subtitle').value = '';
+      document.getElementById('f-cta').value = 'SHOP NOW';
+      document.getElementById('f-link').value = '#';
+      document.getElementById('f-color').value = '#e53e3e';
+      document.getElementById('f-page').value = 'oversized-tees';
+      togglePageField();
+      updatePreview();
+      document.getElementById('modal-bg').classList.add('open');
+    }
+
+    function openEditModal(id) {
+      var b = getBannerById(id);
+      if (!b) return;
+      editingId = id;
+      document.getElementById('modal-title').textContent = 'Edit Banner';
+      document.getElementById('edit-id').value = id;
+      document.getElementById('f-type').value = b.type;
+      document.getElementById('f-title').value = b.title;
+      document.getElementById('f-subtitle').value = b.subtitle || '';
+      document.getElementById('f-cta').value = b.cta || '';
+      document.getElementById('f-link').value = b.ctaLink || '#';
+      document.getElementById('f-color').value = b.color || '#112240';
+      document.getElementById('f-page').value = b.page || 'oversized-tees';
+      togglePageField();
+      updatePreview();
+      document.getElementById('modal-bg').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-bg').classList.remove('open');
+    }
+
+    function togglePageField() {
+      var type = document.getElementById('f-type').value;
+      document.getElementById('field-page').style.display = type === 'category' ? 'block' : 'none';
+    }
+
+    document.getElementById('f-type').addEventListener('change', togglePageField);
+
+    function updatePreview() {
+      var title = document.getElementById('f-title').value || 'BANNER PREVIEW';
+      var color = document.getElementById('f-color').value;
+      document.getElementById('preview-box').style.background = color;
+      document.getElementById('preview-text').textContent = title;
+    }
+
+    function saveBannerForm() {
+      var data = {
+        type: document.getElementById('f-type').value,
+        title: document.getElementById('f-title').value.trim() || 'New Banner',
+        subtitle: document.getElementById('f-subtitle').value.trim(),
+        cta: document.getElementById('f-cta').value.trim() || 'SHOP NOW',
+        ctaLink: document.getElementById('f-link').value.trim() || '#',
+        color: document.getElementById('f-color').value,
+        page: document.getElementById('f-page').value,
+        active: true
+      };
+      if (editingId) {
+        updateBanner(editingId, data);
+      } else {
+        addBanner(data);
+      }
+      closeModal();
+      renderBanners();
+    }
+
+    document.getElementById('search-input').addEventListener('input', renderBanners);
+    document.getElementById('modal-bg').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+    renderBanners();
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

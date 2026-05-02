@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Abandoned Carts</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; }
+    .filter-bar input, .filter-bar select { background: #0f172a; border: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; }
+    .filter-bar input { flex: 1; min-width: 200px; }
+    .filter-bar input:focus, .filter-bar select:focus { border-color: rgba(255,255,255,0.2); }
+    .btn-reminder { background: #c9a84c; color: #0a0f1e; border: none; padding: 6px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity .15s; }
+    .btn-reminder:hover { opacity: .85; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Abandoned Carts</h1>
+          <p class="page-sub">Recover lost revenue by reaching out to customers</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-label">Total Abandoned</div>
+          <div class="stat-value">18</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Recovery Rate</div>
+          <div class="stat-value">22%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Potential Revenue</div>
+          <div class="stat-value">EGP 11,700</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" placeholder="Search customer or email..." />
+        <input type="date" style="background:#0f172a;border:1px solid rgba(255,255,255,0.08);color:#e2e8f0;padding:8px 14px;border-radius:8px;font-size:13px;font-family:inherit;outline:none;" />
+      </div>
+
+      <div class="table-card">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Items</th>
+              <th>Cart Value</th>
+              <th>Last Active</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ahmed Mostafa</td>
+              <td>ahmed.m@gmail.com</td>
+              <td>2</td>
+              <td>EGP 1,298</td>
+              <td>30 min ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Ahmed Mostafa!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Sara Khalil</td>
+              <td>sara.k@hotmail.com</td>
+              <td>1</td>
+              <td>EGP 649</td>
+              <td>1h ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Sara Khalil!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Omar Hassan</td>
+              <td>omar.h@yahoo.com</td>
+              <td>3</td>
+              <td>EGP 1,780</td>
+              <td>2h ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Omar Hassan!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Nour Adel</td>
+              <td>nour.adel@gmail.com</td>
+              <td>1</td>
+              <td>EGP 529</td>
+              <td>3h ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Nour Adel!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Youssef Tarek</td>
+              <td>y.tarek@gmail.com</td>
+              <td>2</td>
+              <td>EGP 1,100</td>
+              <td>5h ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Youssef Tarek!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Mona Samir</td>
+              <td>mona.s@outlook.com</td>
+              <td>1</td>
+              <td>EGP 749</td>
+              <td>Yesterday</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Mona Samir!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Karim Fathy</td>
+              <td>karim.f@gmail.com</td>
+              <td>4</td>
+              <td>EGP 1,596</td>
+              <td>Yesterday</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Karim Fathy!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Dina Mahmoud</td>
+              <td>dina.m@gmail.com</td>
+              <td>2</td>
+              <td>EGP 898</td>
+              <td>2 days ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Dina Mahmoud!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Hossam Ali</td>
+              <td>hossam.a@hotmail.com</td>
+              <td>1</td>
+              <td>EGP 649</td>
+              <td>2 days ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Hossam Ali!')">Send Reminder</button></td>
+            </tr>
+            <tr>
+              <td>Rania Gamal</td>
+              <td>rania.g@gmail.com</td>
+              <td>3</td>
+              <td>EGP 1,452</td>
+              <td>3 days ago</td>
+              <td><button class="btn-reminder" onclick="alert('Reminder sent to Rania Gamal!')">Send Reminder</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

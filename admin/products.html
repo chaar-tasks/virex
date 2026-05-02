@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Products</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/images/imgi_1_virex-logo.png.jpg" alt="VIREX" />
+      <span class="sidebar-badge">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <span class="nav-group-label">MAIN</span>
+        <a href="index.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Orders
+          <span class="nav-badge">6</span>
+        </a>
+        <a href="products.html" class="nav-item active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Products
+        </a>
+        <a href="customers.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Customers
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">STORE</span>
+        <a href="inventory.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Inventory
+        </a>
+        <a href="discounts.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Discounts
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">ANALYTICS</span>
+        <a href="analytics.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </a>
+        <a href="returns.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          Returns
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">CONTENT</span>
+        <a href="reviews.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Reviews
+        </a>
+        <a href="messages.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Messages
+          <span class="nav-badge">3</span>
+        </a>
+        <a href="newsletter.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Newsletter
+        </a>
+        <a href="banners.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Banners
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">SYSTEM</span>
+        <a href="settings.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="../index.html" class="nav-item" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Store
+        </a>
+      </div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">A</div>
+      <div class="sidebar-user-info"><p>Admin</p><span>admin@virex.com</span></div>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Products</h1>
+          <p class="page-sub">Manage your product catalog.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-add" id="add-product-btn">+ Add Product</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" id="prod-search" type="text" placeholder="Search products..." />
+        </div>
+        <select class="filter-select" id="cat-filter">
+          <option value="">All Categories</option>
+          <option value="Oversized Tees">Oversized Tees</option>
+          <option value="Boxy Fit Tees">Boxy Fit Tees</option>
+          <option value="Sweatpants">Sweatpants</option>
+          <option value="Women's Long Sleeves">Women's Long Sleeves</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Compare</th>
+              <th>Sizes</th>
+              <th>SKU</th>
+              <th>Stock</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- PRODUCT EDIT MODAL -->
+  <div class="modal-overlay" id="prod-overlay"></div>
+  <div class="modal-center" id="prod-modal" role="dialog" aria-modal="true" aria-labelledby="prod-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="prod-modal-title">EDIT PRODUCT</h3>
+        <button class="modal-close" id="prod-close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-form-grid">
+          <div class="modal-field full">
+            <label for="pf-name">Product Name</label>
+            <input type="text" id="pf-name" class="modal-input" placeholder="e.g. VIREX Oversized Tee — Black" />
+          </div>
+          <div class="modal-field full">
+            <label for="pf-desc">Description</label>
+            <textarea id="pf-desc" class="modal-input" rows="3" placeholder="Product description..." style="resize:vertical;line-height:1.5;"></textarea>
+          </div>
+          <div class="modal-field full">
+            <label for="pf-category">Category</label>
+            <select id="pf-category" class="modal-select">
+              <option value="Oversized Tees">Oversized Tees</option>
+              <option value="Boxy Fit Tees">Boxy Fit Tees</option>
+              <option value="Sweatpants">Sweatpants</option>
+              <option value="Women's Long Sleeves">Women's Long Sleeves</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="pf-price">Price (EGP)</label>
+            <div class="price-input-wrap">
+              <span class="price-prefix">EGP</span>
+              <input type="number" id="pf-price" class="modal-input" placeholder="0" min="0" />
+            </div>
+          </div>
+          <div class="modal-field">
+            <label for="pf-compare-price">Compare Price (EGP)</label>
+            <div class="price-input-wrap">
+              <span class="price-prefix">EGP</span>
+              <input type="number" id="pf-compare-price" class="modal-input" placeholder="0" min="0" />
+            </div>
+          </div>
+          <div class="modal-field">
+            <label for="pf-stock">Stock</label>
+            <input type="number" id="pf-stock" class="modal-input" placeholder="0" min="0" />
+          </div>
+          <div class="modal-field">
+            <label for="pf-sku">SKU</label>
+            <input type="text" id="pf-sku" class="modal-input mono" placeholder="e.g. VRX-OT-BLK" />
+          </div>
+          <div class="modal-field full">
+            <label>Sizes Available</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+              <label class="size-check-label"><input type="checkbox" value="XS" class="pf-size" /> XS</label>
+              <label class="size-check-label"><input type="checkbox" value="S"  class="pf-size" checked /> S</label>
+              <label class="size-check-label"><input type="checkbox" value="M"  class="pf-size" checked /> M</label>
+              <label class="size-check-label"><input type="checkbox" value="L"  class="pf-size" checked /> L</label>
+              <label class="size-check-label"><input type="checkbox" value="XL" class="pf-size" checked /> XL</label>
+              <label class="size-check-label"><input type="checkbox" value="XXL" class="pf-size" /> XXL</label>
+            </div>
+          </div>
+          <div class="modal-field full">
+            <label for="pf-status">Status</label>
+            <select id="pf-status" class="modal-select">
+              <option value="Active">Active</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="prod-cancel">Cancel</button>
+        <button class="btn-add" onclick="alert('Product saved!')">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+    // ── Product Data ──────────────────────────────────────────────
+    const PRODUCTS = [
+      { img: '../assets/images/imgi_3_ppvk480dusy64lyrjvjq.jpg',  name: 'VIREX Oversized Tee — Black',          cat: 'Oversized Tees',       price: 649, compare: 779, sizes: 'S, M, L, XL', sku: 'VRX-OT-BLK', stock: 24, status: 'Active' },
+      { img: '../assets/images/imgi_4_tb8vieahpdouaovi3jnb.jpg',  name: 'VIREX Oversized Tee — White',          cat: 'Oversized Tees',       price: 649, compare: 779, sizes: 'S, M, L, XL', sku: 'VRX-OT-WHT', stock: 18, status: 'Active' },
+      { img: '../assets/images/imgi_5_ajgtij42nybukac8jawr.jpg',  name: 'VIREX Oversized Tee — Olive',          cat: 'Oversized Tees',       price: 649, compare: 779, sizes: 'S, M, L, XL', sku: 'VRX-OT-OLV', stock: 3,  status: 'Active' },
+      { img: '../assets/images/imgi_6_rwazwuhtasuy3pxvqz2l.jpg',  name: 'VIREX Boxy Fit Tee — Black',           cat: 'Boxy Fit Tees',        price: 529, compare: 649, sizes: 'S, M, L, XL', sku: 'VRX-BT-BLK', stock: 30, status: 'Active' },
+      { img: '../assets/images/imgi_7_syyp4uhd0xdju56ehvcw.jpg',  name: 'VIREX Boxy Fit Tee — White',           cat: 'Boxy Fit Tees',        price: 529, compare: 649, sizes: 'S, M, L, XL', sku: 'VRX-BT-WHT', stock: 15, status: 'Active' },
+      { img: '../assets/images/imgi_8_muqfnfhki82feegmonnt.jpg',  name: 'VIREX Boxy Fit Tee — Beige',           cat: 'Boxy Fit Tees',        price: 529, compare: 649, sizes: 'S, M, L',    sku: 'VRX-BT-BGE', stock: 0,  status: 'Draft'  },
+      { img: '../assets/images/imgi_9_jgjwrghqtypx8kkff9ll.jpg',  name: 'VIREX Sweatpants — Black',             cat: 'Sweatpants',           price: 649, compare: 799, sizes: 'S, M, L, XL', sku: 'VRX-SP-BLK', stock: 22, status: 'Active' },
+      { img: '../assets/images/imgi_10_edwbxzmcvulgkdr5eru6.jpg', name: 'VIREX Sweatpants — Grey',              cat: 'Sweatpants',           price: 649, compare: 799, sizes: 'S, M, L, XL', sku: 'VRX-SP-GRY', stock: 4,  status: 'Active' },
+      { img: '../assets/images/imgi_11_gaa3pdynenke2ph1wzhj.jpg', name: "VIREX Women's Long Sleeve — Navy",     cat: "Women's Long Sleeves", price: 679, compare: 849, sizes: 'S, M, L, XL', sku: 'VRX-WL-NVY', stock: 12, status: 'Active' },
+      { img: '../assets/images/imgi_12_xwv2xnnt4sra2pd0vssk.jpg', name: "VIREX Women's Long Sleeve — White",    cat: "Women's Long Sleeves", price: 549, compare: 699, sizes: 'S, M, L, XL', sku: 'VRX-WL-WHT', stock: 2,  status: 'Draft'  },
+    ];
+
+    const ICONS = {
+      edit: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+      del:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>`,
+    };
+
+    function stockClass(n) { return n > 5 ? 'green' : n > 0 ? 'yellow' : 'red'; }
+    function statusClass(s) { return s === 'Active' ? 'delivered' : 'pending'; }
+
+    function renderTable(data) {
+      const tbody = document.getElementById('products-tbody');
+      tbody.innerHTML = data.map(p => `
+        <tr>
+          <td><img src="${p.img}" alt="" class="prod-thumb" /></td>
+          <td><span class="order-id">${p.name}</span></td>
+          <td>${p.cat}</td>
+          <td>EGP ${p.price}</td>
+          <td><span style="color:var(--gray);text-decoration:line-through;">EGP ${p.compare}</span></td>
+          <td><span class="sizes-cell">${p.sizes}</span></td>
+          <td><span class="sku-cell">${p.sku}</span></td>
+          <td><span class="stock-num ${stockClass(p.stock)}">${p.stock}</span></td>
+          <td><span class="status-badge ${statusClass(p.status)}">${p.status}</span></td>
+          <td class="table-actions">
+            <button class="btn-icon-edit" title="Edit">${ICONS.edit}</button>
+            <button class="btn-icon-del" title="Delete">${ICONS.del}</button>
+          </td>
+        </tr>`).join('');
+      bindRowEvents();
+    }
+
+    document.getElementById('cat-filter').addEventListener('change', function() {
+      const val = this.value;
+      document.querySelectorAll('#products-tbody tr').forEach(row => {
+        const cat = row.cells[2].textContent.trim();
+        row.style.display = (!val || cat === val) ? '' : 'none';
+      });
+    });
+
+    document.getElementById('prod-search').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('#products-tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    // ── Product Modal ─────────────────────────────────────────────
+    const prodOverlay = document.getElementById('prod-overlay');
+    const prodModal   = document.getElementById('prod-modal');
+
+    function openProductModal(row) {
+      const cells    = row.cells;
+      const name     = cells[1].querySelector('.order-id').textContent.trim();
+      const category = cells[2].textContent.trim();
+      const price    = cells[3].textContent.replace(/[^0-9]/g, '');
+      const compare  = cells[4].textContent.replace(/[^0-9]/g, '');
+      const sizes    = cells[5].textContent.trim();
+      const sku      = cells[6].textContent.trim();
+      const stock    = cells[7].querySelector('.stock-num').textContent.trim();
+      const status   = cells[8].querySelector('.status-badge').textContent.trim();
+
+      document.getElementById('prod-modal-title').textContent = 'EDIT PRODUCT';
+      document.getElementById('pf-name').value          = name;
+      document.getElementById('pf-desc').value          = '';
+      document.getElementById('pf-price').value         = price;
+      document.getElementById('pf-compare-price').value = compare;
+      document.getElementById('pf-stock').value         = stock;
+      document.getElementById('pf-sku').value           = sku;
+
+      const catSel = document.getElementById('pf-category');
+      for (let i = 0; i < catSel.options.length; i++) {
+        if (catSel.options[i].value === category) { catSel.selectedIndex = i; break; }
+      }
+      const statusSel = document.getElementById('pf-status');
+      for (let i = 0; i < statusSel.options.length; i++) {
+        if (statusSel.options[i].value === status) { statusSel.selectedIndex = i; break; }
+      }
+      // Sizes
+      const sizeArr = sizes.split(',').map(s => s.trim());
+      document.querySelectorAll('.pf-size').forEach(cb => {
+        cb.checked = sizeArr.includes(cb.value);
+      });
+
+      prodOverlay.classList.add('open');
+      prodModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      prodOverlay.classList.remove('open');
+      prodModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    prodOverlay.addEventListener('click', closeProductModal);
+    document.getElementById('prod-close').addEventListener('click', closeProductModal);
+    document.getElementById('prod-cancel').addEventListener('click', closeProductModal);
+
+    // Add Product
+    document.getElementById('add-product-btn').addEventListener('click', function() {
+      document.getElementById('prod-modal-title').textContent = 'ADD PRODUCT';
+      ['pf-name','pf-desc','pf-price','pf-compare-price','pf-stock','pf-sku'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('pf-category').selectedIndex = 0;
+      document.getElementById('pf-status').selectedIndex   = 0;
+      document.querySelectorAll('.pf-size').forEach(cb => {
+        cb.checked = ['S','M','L','XL'].includes(cb.value);
+      });
+      prodOverlay.classList.add('open');
+      prodModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function bindRowEvents() {
+      document.querySelectorAll('#products-tbody .btn-icon-edit').forEach(btn => {
+        btn.addEventListener('click', function() { openProductModal(this.closest('tr')); });
+      });
+      document.querySelectorAll('#products-tbody .btn-icon-del').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const name = this.closest('tr').cells[1].querySelector('.order-id').textContent.trim();
+          if (confirm('Delete "' + name + '"?')) this.closest('tr').remove();
+        });
+      });
+    }
+
+    // Render table last so all functions are defined
+    renderTable(PRODUCTS);
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

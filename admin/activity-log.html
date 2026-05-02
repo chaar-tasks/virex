@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Activity Log</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    .log-list { display: flex; flex-direction: column; gap: 0; }
+    .log-item { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); transition: background .15s; }
+    .log-item:last-child { border-bottom: none; }
+    .log-item:hover { background: rgba(255,255,255,0.03); }
+    .log-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .log-icon.create { background: rgba(34,197,94,0.15); color: #22c55e; }
+    .log-icon.update { background: rgba(234,179,8,0.15); color: #eab308; }
+    .log-icon.delete { background: rgba(239,68,68,0.15); color: #ef4444; }
+    .log-icon.login  { background: rgba(99,102,241,0.15); color: #818cf8; }
+    .log-body { min-width: 0; }
+    .log-action { font-size: 13.5px; font-weight: 500; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log-meta { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .log-time { font-size: 11.5px; color: #475569; white-space: nowrap; flex-shrink: 0; }
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; }
+    .filter-bar input { flex: 1; min-width: 200px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; }
+    .filter-bar input:focus { border-color: rgba(255,255,255,0.2); }
+    .filter-bar select { background: #0f172a; border: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; cursor: pointer; }
+    .filter-bar select:focus { border-color: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Activity Log</h1>
+          <p class="page-sub">Track all admin actions across the store</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="log-search" placeholder="Search actions, users..." oninput="filterLog()" />
+        <select id="log-type" onchange="filterLog()">
+          <option value="">All Types</option>
+          <option value="login">Login</option>
+          <option value="create">Create</option>
+          <option value="update">Update</option>
+          <option value="delete">Delete</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <div class="log-list" id="log-list">
+
+          <div class="log-item" data-type="login">
+            <div class="log-icon login">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Admin logged in</div>
+              <div class="log-meta">admin@virex.com · Chrome · Cairo</div>
+            </div>
+            <div class="log-time">2 min ago</div>
+          </div>
+
+          <div class="log-item" data-type="create">
+            <div class="log-icon create">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">New order created #VRX-0074</div>
+              <div class="log-meta">Customer: Ahmed Mostafa · EGP 650</div>
+            </div>
+            <div class="log-time">1h ago</div>
+          </div>
+
+          <div class="log-item" data-type="update">
+            <div class="log-icon update">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Order #VRX-0073 status → Delivered</div>
+              <div class="log-meta">Updated by: Admin</div>
+            </div>
+            <div class="log-time">2h ago</div>
+          </div>
+
+          <div class="log-item" data-type="delete">
+            <div class="log-icon delete">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Product deleted: Boxy Fit Tee — Beige</div>
+              <div class="log-meta">Deleted by: Admin</div>
+            </div>
+            <div class="log-time">3h ago</div>
+          </div>
+
+          <div class="log-item" data-type="create">
+            <div class="log-icon create">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">New customer registered: Sara Khalil</div>
+              <div class="log-meta">sara.k@hotmail.com</div>
+            </div>
+            <div class="log-time">4h ago</div>
+          </div>
+
+          <div class="log-item" data-type="update">
+            <div class="log-icon update">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Discount VIREX20 updated (value: 20%→25%)</div>
+              <div class="log-meta">Updated by: Admin</div>
+            </div>
+            <div class="log-time">5h ago</div>
+          </div>
+
+          <div class="log-item" data-type="create">
+            <div class="log-icon create">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">New product added: Oversized Tee — Burgundy</div>
+              <div class="log-meta">Category: Oversized Tees · EGP 649</div>
+            </div>
+            <div class="log-time">Yesterday</div>
+          </div>
+
+          <div class="log-item" data-type="update">
+            <div class="log-icon update">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Inventory updated: Sweatpants — Black / M (22→18)</div>
+              <div class="log-meta">Updated by: Admin</div>
+            </div>
+            <div class="log-time">Yesterday</div>
+          </div>
+
+          <div class="log-item" data-type="login">
+            <div class="log-icon login">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Admin logged in</div>
+              <div class="log-meta">admin@virex.com · Firefox · Alexandria</div>
+            </div>
+            <div class="log-time">2 days ago</div>
+          </div>
+
+          <div class="log-item" data-type="delete">
+            <div class="log-icon delete">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Review deleted (Ahmed Mostafa — 2★)</div>
+              <div class="log-meta">Deleted by: Admin</div>
+            </div>
+            <div class="log-time">2 days ago</div>
+          </div>
+
+          <div class="log-item" data-type="create">
+            <div class="log-icon create">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Banner created: Flash Sale Banner</div>
+              <div class="log-meta">Status: Active</div>
+            </div>
+            <div class="log-time">3 days ago</div>
+          </div>
+
+          <div class="log-item" data-type="update">
+            <div class="log-icon update">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Settings updated: Free shipping threshold → EGP 1000</div>
+              <div class="log-meta">Updated by: Admin</div>
+            </div>
+            <div class="log-time">3 days ago</div>
+          </div>
+
+          <div class="log-item" data-type="create">
+            <div class="log-icon create">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Discount created: FLASH50</div>
+              <div class="log-meta">Value: EGP 50 · Limit: 30</div>
+            </div>
+            <div class="log-time">4 days ago</div>
+          </div>
+
+          <div class="log-item" data-type="update">
+            <div class="log-icon update">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Order #VRX-0068 status → Shipped</div>
+              <div class="log-meta">Updated by: Admin</div>
+            </div>
+            <div class="log-time">4 days ago</div>
+          </div>
+
+          <div class="log-item" data-type="delete">
+            <div class="log-icon delete">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            </div>
+            <div class="log-body">
+              <div class="log-action">Customer deleted: test@test.com</div>
+              <div class="log-meta">Deleted by: Admin</div>
+            </div>
+            <div class="log-time">5 days ago</div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+    function filterLog() {
+      const q = document.getElementById('log-search').value.toLowerCase();
+      const t = document.getElementById('log-type').value;
+      document.querySelectorAll('#log-list .log-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const type = item.dataset.type;
+        const matchQ = !q || text.includes(q);
+        const matchT = !t || type === t;
+        item.style.display = (matchQ && matchT) ? '' : 'none';
+      });
+    }
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Size Guide</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    .tab-bar { display: flex; gap: 6px; margin-bottom: 20px; }
+    .tab-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #94a3b8; padding: 8px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; transition: all .15s; }
+    .tab-btn.active { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.4); color: #c9a84c; }
+    .tab-btn:hover:not(.active) { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .size-table { width: 100%; border-collapse: collapse; }
+    .size-table th { text-align: left; padding: 10px 16px; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .6px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .size-table td { padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .size-table tr:last-child td { border-bottom: none; }
+    .size-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .size-label { font-size: 13px; font-weight: 600; color: #c9a84c; }
+    .size-input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; padding: 5px 10px; border-radius: 6px; font-size: 13px; font-family: inherit; width: 80px; outline: none; text-align: center; transition: border-color .15s; }
+    .size-input:focus { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.05); }
+    .tab-footer { display: flex; justify-content: flex-end; padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Size Guide</h1>
+          <p class="page-sub">Edit size measurements displayed to customers</p>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('tops', this)">Tops</button>
+        <button class="tab-btn" onclick="switchTab('bottoms', this)">Bottoms</button>
+        <button class="tab-btn" onclick="switchTab('womens', this)">Women's</button>
+      </div>
+
+      <!-- TOPS -->
+      <div class="tab-panel active" id="tab-tops">
+        <div class="table-card">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Chest (cm)</th>
+                <th>Shoulder (cm)</th>
+                <th>Length (cm)</th>
+                <th>Weight (kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="size-label">S</span></td>
+                <td><input class="size-input" type="text" value="96" /></td>
+                <td><input class="size-input" type="text" value="42" /></td>
+                <td><input class="size-input" type="text" value="68" /></td>
+                <td><input class="size-input" type="text" value="55–65" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">M</span></td>
+                <td><input class="size-input" type="text" value="100" /></td>
+                <td><input class="size-input" type="text" value="44" /></td>
+                <td><input class="size-input" type="text" value="70" /></td>
+                <td><input class="size-input" type="text" value="65–75" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">L</span></td>
+                <td><input class="size-input" type="text" value="104" /></td>
+                <td><input class="size-input" type="text" value="46" /></td>
+                <td><input class="size-input" type="text" value="72" /></td>
+                <td><input class="size-input" type="text" value="75–90" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">XL</span></td>
+                <td><input class="size-input" type="text" value="108" /></td>
+                <td><input class="size-input" type="text" value="48" /></td>
+                <td><input class="size-input" type="text" value="74" /></td>
+                <td><input class="size-input" type="text" value="90–105" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tab-footer">
+            <button class="btn-add" onclick="alert('Tops size guide saved!')">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOMS -->
+      <div class="tab-panel" id="tab-bottoms">
+        <div class="table-card">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Waist (cm)</th>
+                <th>Hip (cm)</th>
+                <th>Length (cm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="size-label">S</span></td>
+                <td><input class="size-input" type="text" value="72" /></td>
+                <td><input class="size-input" type="text" value="92" /></td>
+                <td><input class="size-input" type="text" value="98" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">M</span></td>
+                <td><input class="size-input" type="text" value="76" /></td>
+                <td><input class="size-input" type="text" value="96" /></td>
+                <td><input class="size-input" type="text" value="100" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">L</span></td>
+                <td><input class="size-input" type="text" value="80" /></td>
+                <td><input class="size-input" type="text" value="100" /></td>
+                <td><input class="size-input" type="text" value="102" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">XL</span></td>
+                <td><input class="size-input" type="text" value="84" /></td>
+                <td><input class="size-input" type="text" value="104" /></td>
+                <td><input class="size-input" type="text" value="104" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tab-footer">
+            <button class="btn-add" onclick="alert('Bottoms size guide saved!')">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WOMEN'S -->
+      <div class="tab-panel" id="tab-womens">
+        <div class="table-card">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Bust (cm)</th>
+                <th>Waist (cm)</th>
+                <th>Hip (cm)</th>
+                <th>Length (cm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="size-label">S</span></td>
+                <td><input class="size-input" type="text" value="84" /></td>
+                <td><input class="size-input" type="text" value="64" /></td>
+                <td><input class="size-input" type="text" value="90" /></td>
+                <td><input class="size-input" type="text" value="62" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">M</span></td>
+                <td><input class="size-input" type="text" value="88" /></td>
+                <td><input class="size-input" type="text" value="68" /></td>
+                <td><input class="size-input" type="text" value="94" /></td>
+                <td><input class="size-input" type="text" value="64" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">L</span></td>
+                <td><input class="size-input" type="text" value="92" /></td>
+                <td><input class="size-input" type="text" value="72" /></td>
+                <td><input class="size-input" type="text" value="98" /></td>
+                <td><input class="size-input" type="text" value="66" /></td>
+              </tr>
+              <tr>
+                <td><span class="size-label">XL</span></td>
+                <td><input class="size-input" type="text" value="96" /></td>
+                <td><input class="size-input" type="text" value="76" /></td>
+                <td><input class="size-input" type="text" value="102" /></td>
+                <td><input class="size-input" type="text" value="68" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tab-footer">
+            <button class="btn-add" onclick="alert('Women\'s size guide saved!')">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

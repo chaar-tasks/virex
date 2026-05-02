@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Reviews</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Reviews</h1>
+          <p class="page-sub">Moderate customer product reviews.</p>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <button class="btn-add" id="filter-all" onclick="filterReviews('')" style="background:var(--gold);">All</button>
+        <button onclick="filterReviews('pending')" style="padding:8px 16px;background:rgba(201,169,110,0.1);color:var(--gold);border:1px solid rgba(201,169,110,0.25);border-radius:4px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;">Pending</button>
+        <button onclick="filterReviews('approved')" style="padding:8px 16px;background:rgba(59,130,246,0.1);color:var(--blue);border:1px solid rgba(59,130,246,0.25);border-radius:4px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;">Approved</button>
+        <button onclick="filterReviews('rejected')" style="padding:8px 16px;background:rgba(229,62,62,0.1);color:var(--red);border:1px solid rgba(229,62,62,0.25);border-radius:4px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;">Rejected</button>
+      </div>
+
+      <!-- REVIEWS TABLE -->
+      <div class="table-card">
+        <table class="admin-table" id="reviews-table">
+          <thead>
+            <tr>
+              <th style="width:50px;">Product</th>
+              <th>Product Name</th>
+              <th>Customer</th>
+              <th>Rating</th>
+              <th>Review</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-status="approved">
+              <td><img src="../assets/images/imgi_3_ppvk480dusy64lyrjvjq.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Oversized Tee — Black</td>
+              <td>Ahmed Mostafa</td>
+              <td><span class="star-rating">★★★★★</span></td>
+              <td><span class="review-text">Absolutely love the quality, fits perfectly and the fabric is super soft.</span></td>
+              <td><span class="status-badge approved">Approved</span></td>
+              <td>10 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr data-status="pending">
+              <td><img src="../assets/images/imgi_6_rwazwuhtasuy3pxvqz2l.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Boxy Fit Tee — Black</td>
+              <td>Sara Khalil</td>
+              <td><span class="star-rating">★★★★</span><span class="star-rating gray">★</span></td>
+              <td><span class="review-text">Great tee, boxy fit is exactly what I wanted. Shipping was fast too.</span></td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>9 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr data-status="approved">
+              <td><img src="../assets/images/imgi_9_jgjwrghqtypx8kkff9ll.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Sweatpants — Black</td>
+              <td>Omar Fathy</td>
+              <td><span class="star-rating">★★★★★</span></td>
+              <td><span class="review-text">Best sweatpants I've owned. Very comfortable for everyday wear.</span></td>
+              <td><span class="status-badge approved">Approved</span></td>
+              <td>9 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr data-status="pending">
+              <td><img src="../assets/images/imgi_11_gaa3pdynenke2ph1wzhj.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Women's Long Sleeve — Navy</td>
+              <td>Nour Hassan</td>
+              <td><span class="star-rating">★★★</span><span class="star-rating gray">★★</span></td>
+              <td><span class="review-text">Nice design but the sizing runs a bit small. Order one size up.</span></td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>8 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr data-status="rejected">
+              <td><img src="../assets/images/imgi_4_tb8vieahpdouaovi3jnb.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Oversized Tee — White</td>
+              <td>Youssef Adel</td>
+              <td><span class="star-rating">★★★</span><span class="star-rating gray">★★</span></td>
+              <td><span class="review-text">Decent quality but the white color is slightly transparent.</span></td>
+              <td><span class="status-badge rejected">Rejected</span></td>
+              <td>7 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr data-status="approved">
+              <td><img src="../assets/images/imgi_7_syyp4uhd0xdju56ehvcw.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Boxy Fit Tee — White</td>
+              <td>Layla Ibrahim</td>
+              <td><span class="star-rating">★★★★★</span></td>
+              <td><span class="review-text">Perfect fit, love the oversized look. Will definitely order again!</span></td>
+              <td><span class="status-badge approved">Approved</span></td>
+              <td>6 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr data-status="pending">
+              <td><img src="../assets/images/imgi_10_edwbxzmcvulgkdr5eru6.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Sweatpants — Grey</td>
+              <td>Karim Samir</td>
+              <td><span class="star-rating">★★★★</span><span class="star-rating gray">★</span></td>
+              <td><span class="review-text">Good quality sweatpants, very comfortable. The grey color is nice.</span></td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>5 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr data-status="approved">
+              <td><img src="../assets/images/imgi_5_ajgtij42nybukac8jawr.jpg" class="prod-thumb" alt="" /></td>
+              <td style="font-size:12px;font-weight:600;color:var(--white);">Oversized Tee — Olive</td>
+              <td>Mahmoud Tarek</td>
+              <td><span class="star-rating">★★★★★</span></td>
+              <td><span class="review-text">The olive color is stunning. Great streetwear piece, highly recommend.</span></td>
+              <td><span class="status-badge approved">Approved</span></td>
+              <td>4 Jul 2025</td>
+              <td class="table-actions">
+                <button class="btn-approve" onclick="setStatus(this,'approved')">Approve</button>
+                <button class="btn-reject" onclick="setStatus(this,'rejected')">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+    function setStatus(btn, status) {
+      const row = btn.closest('tr');
+      const badge = row.querySelector('.status-badge');
+      const labels = { approved: 'Approved', rejected: 'Rejected', pending: 'Pending' };
+      badge.className = 'status-badge ' + status;
+      badge.textContent = labels[status];
+      row.dataset.status = status;
+    }
+
+    function filterReviews(status) {
+      document.querySelectorAll('#reviews-table tbody tr').forEach(row => {
+        row.style.display = (!status || row.dataset.status === status) ? '' : 'none';
+      });
+    }
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

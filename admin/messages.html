@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Messages</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <!-- MESSAGES LAYOUT (no padding wrapper) -->
+    <div style="padding: 0 28px 0; flex-shrink:0;">
+      <div style="padding: 24px 0 16px;">
+        <h1 class="page-title">Messages</h1>
+        <p class="page-sub">Customer inquiries and support messages.</p>
+      </div>
+    </div>
+
+    <div class="messages-layout" style="margin: 0 28px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--navy-card);">
+
+      <!-- LEFT: Message List -->
+      <div class="messages-list" id="msg-list">
+
+        <div class="message-item unread active" data-id="1" onclick="openMsg(1, this)">
+          <div class="msg-avatar" style="background:#3b82f6;">AM</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <span style="font-size:13px;font-weight:600;color:var(--white);">Ahmed Mostafa</span>
+              <span class="msg-time">2h ago</span>
+            </div>
+            <div class="msg-subject">Order inquiry #VRX-0074</div>
+            <div class="msg-preview">Hi, I wanted to ask about the status of my order...</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+
+        <div class="message-item unread" data-id="2" onclick="openMsg(2, this)">
+          <div class="msg-avatar" style="background:#8b5cf6;">SK</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <span style="font-size:13px;font-weight:600;color:var(--white);">Sara Khalil</span>
+              <span class="msg-time">5h ago</span>
+            </div>
+            <div class="msg-subject">Size exchange request</div>
+            <div class="msg-preview">I received my order but the size is too small...</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+
+        <div class="message-item unread" data-id="3" onclick="openMsg(3, this)">
+          <div class="msg-avatar" style="background:#22c55e;">OF</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <span style="font-size:13px;font-weight:600;color:var(--white);">Omar Fathy</span>
+              <span class="msg-time">Yesterday</span>
+            </div>
+            <div class="msg-subject">Damaged item received</div>
+            <div class="msg-preview">My sweatpants arrived with a small tear near the...</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+
+        <div class="message-item" data-id="4" onclick="openMsg(4, this)">
+          <div class="msg-avatar" style="background:#c9a96e;">NH</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <span style="font-size:13px;font-weight:600;color:var(--white);">Nour Hassan</span>
+              <span class="msg-time">2 days ago</span>
+            </div>
+            <div class="msg-subject">Discount code not working</div>
+            <div class="msg-preview">I tried using the VIREX20 code at checkout but...</div>
+          </div>
+        </div>
+
+        <div class="message-item" data-id="5" onclick="openMsg(5, this)">
+          <div class="msg-avatar" style="background:#e53e3e;">YA</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <span style="font-size:13px;font-weight:600;color:var(--white);">Youssef Adel</span>
+              <span class="msg-time">3 days ago</span>
+            </div>
+            <div class="msg-subject">Wholesale inquiry</div>
+            <div class="msg-preview">Hello, I'm interested in placing a bulk order for...</div>
+          </div>
+        </div>
+
+        <div class="message-item" data-id="6" onclick="openMsg(6, this)">
+          <div class="msg-avatar" style="background:#3b82f6;">LI</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <span style="font-size:13px;font-weight:600;color:var(--white);">Layla Ibrahim</span>
+              <span class="msg-time">4 days ago</span>
+            </div>
+            <div class="msg-subject">Re: Order delivered — thank you!</div>
+            <div class="msg-preview">Just wanted to say the quality is amazing, will...</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Message Detail -->
+      <div class="message-detail" id="msg-detail">
+        <div class="msg-detail-header">
+          <h3 id="detail-subject">Order inquiry #VRX-0074</h3>
+          <div class="msg-detail-meta" id="detail-meta">From: Ahmed Mostafa &lt;ahmed.m@gmail.com&gt; &nbsp;·&nbsp; 2 hours ago</div>
+        </div>
+        <div class="msg-detail-body" id="detail-body">
+          Hi, I wanted to ask about the status of my order #VRX-0074. It's been 2 days since I placed it and I haven't received any shipping confirmation yet. Could you please update me on when it will be dispatched? I'm in Cairo and usually orders arrive within 2-3 days. Thank you!
+        </div>
+        <div class="msg-reply">
+          <p style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;">Reply</p>
+          <textarea id="reply-text" placeholder="Type your reply here..."></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+            <button class="btn-add" onclick="sendReply()">Send Reply</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+    const STATIC_MESSAGES = {
+      1: { subject: 'Order inquiry #VRX-0074', meta: 'From: Ahmed Mostafa &lt;ahmed.m@gmail.com&gt; &nbsp;·&nbsp; 2 hours ago', body: 'Hi, I wanted to ask about the status of my order #VRX-0074. It\'s been 2 days since I placed it and I haven\'t received any shipping confirmation yet. Could you please update me on when it will be dispatched? I\'m in Cairo and usually orders arrive within 2-3 days. Thank you!' },
+      2: { subject: 'Size exchange request', meta: 'From: Sara Khalil &lt;sara.k@hotmail.com&gt; &nbsp;·&nbsp; 5 hours ago', body: 'I received my order but the size is too small for me. I ordered a Medium but I think I need a Large. Is it possible to exchange it? The item is still in its original packaging and I haven\'t worn it. Please let me know the exchange process. Thank you!' },
+      3: { subject: 'Damaged item received', meta: 'From: Omar Fathy &lt;omar.fathy@gmail.com&gt; &nbsp;·&nbsp; Yesterday', body: 'My sweatpants arrived with a small tear near the left pocket seam. I\'m really disappointed as I was looking forward to receiving them. Could you please arrange a replacement or refund? Order number is #VRX-0072.' },
+      4: { subject: 'Discount code not working', meta: 'From: Nour Hassan &lt;nour.h@yahoo.com&gt; &nbsp;·&nbsp; 2 days ago', body: 'I tried using the VIREX20 code at checkout but it keeps saying "invalid code". I saw it advertised on your Instagram page. Could you check if it\'s still active? Thanks!' },
+      5: { subject: 'Wholesale inquiry', meta: 'From: Youssef Adel &lt;youssef.a@gmail.com&gt; &nbsp;·&nbsp; 3 days ago', body: 'Hello, I\'m interested in placing a bulk order for my boutique in Mansoura. I\'d like to order around 50-100 pieces. Do you offer wholesale pricing?' },
+      6: { subject: 'Re: Order delivered — thank you!', meta: 'From: Layla Ibrahim &lt;layla.i@gmail.com&gt; &nbsp;·&nbsp; 4 days ago', body: 'Just wanted to say the quality is amazing, will definitely be ordering again! The boxy fit tee is exactly what I was looking for. Keep up the great work!' }
+    };
+
+    // Load messages from localStorage (sent via contact.html)
+    var MESSAGES_KEY = 'virex_messages';
+    var dynamicMessages = [];
+    try { dynamicMessages = JSON.parse(localStorage.getItem(MESSAGES_KEY)) || []; } catch(e) {}
+
+    // Inject dynamic messages at top of list
+    var msgList = document.getElementById('msg-list');
+    dynamicMessages.forEach(function(m) {
+      var div = document.createElement('div');
+      div.className = 'message-item' + (m.read ? '' : ' unread');
+      div.dataset.dynId = m.id;
+      div.innerHTML =
+        '<div class="msg-avatar" style="background:' + m.color + ';">' + m.initials + '</div>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">' +
+            '<span style="font-size:13px;font-weight:600;color:var(--white);">' + m.name + '</span>' +
+            '<span class="msg-time">' + m.time + '</span>' +
+          '</div>' +
+          '<div class="msg-subject">' + m.subject + '</div>' +
+          '<div class="msg-preview">' + m.message.substring(0, 60) + '...</div>' +
+        '</div>' +
+        (m.read ? '' : '<div class="unread-dot"></div>');
+      div.addEventListener('click', function() {
+        document.querySelectorAll('.message-item').forEach(function(i){ i.classList.remove('active'); });
+        div.classList.add('active');
+        div.classList.remove('unread');
+        var dot = div.querySelector('.unread-dot');
+        if (dot) dot.remove();
+        // Mark read in storage
+        dynamicMessages = dynamicMessages.map(function(msg){ if(msg.id === m.id) msg.read = true; return msg; });
+        localStorage.setItem(MESSAGES_KEY, JSON.stringify(dynamicMessages));
+        document.getElementById('detail-subject').textContent = m.subject;
+        document.getElementById('detail-meta').innerHTML = 'From: ' + m.name + ' &lt;' + m.email + '&gt; &nbsp;·&nbsp; ' + m.time;
+        document.getElementById('detail-body').textContent = m.message;
+        document.getElementById('reply-text').value = '';
+      });
+      msgList.insertBefore(div, msgList.firstChild);
+    });
+
+    function openMsg(id, el) {
+      document.querySelectorAll('.message-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+      el.classList.remove('unread');
+      const dot = el.querySelector('.unread-dot');
+      if (dot) dot.remove();
+      const msg = STATIC_MESSAGES[id];
+      document.getElementById('detail-subject').textContent = msg.subject;
+      document.getElementById('detail-meta').innerHTML = msg.meta;
+      document.getElementById('detail-body').textContent = msg.body;
+      document.getElementById('reply-text').value = '';
+    }
+
+    function sendReply() {
+      const txt = document.getElementById('reply-text').value.trim();
+      if (!txt) return;
+      alert('Reply sent!');
+      document.getElementById('reply-text').value = '';
+    }
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

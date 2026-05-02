@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Analytics</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Analytics</h1>
+          <p class="page-sub">Store performance overview and insights.</p>
+        </div>
+        <select class="period-select">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon revenue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Revenue</span>
+            <p class="stat-value">EGP 48,320</p>
+            <span class="stat-change positive">↑ 12.5% vs last period</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon avg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Avg Order Value</span>
+            <p class="stat-value">EGP 653</p>
+            <span class="stat-change negative">↓ 2.3% vs last period</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orders">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Conversion Rate</span>
+            <p class="stat-value">3.2%</p>
+            <span class="stat-change positive">↑ 0.4% vs last period</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon customers">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Return Rate</span>
+            <p class="stat-value">4.1%</p>
+            <span class="stat-change negative">↑ 0.8% vs last period</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="charts-row" style="grid-template-columns: 1fr 1fr;">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Revenue by Category</h3>
+            <span class="chart-period">Last 30 days</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Orders Over Time</h3>
+            <span class="chart-period">Last 7 days</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="ordersChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP CITIES TABLE -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>Top Cities</h3>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>City</th>
+              <th>Orders</th>
+              <th>Revenue</th>
+              <th>% of Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--gray);">1</td>
+              <td><span class="order-id">Cairo</span></td>
+              <td>38</td>
+              <td>EGP 24,700</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="stock-bar-wrap" style="width:100px;"><div class="stock-bar green" style="width:51%;"></div></div>
+                  <span style="font-size:12px;color:var(--white);">51.2%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="color:var(--gray);">2</td>
+              <td><span class="order-id">Alexandria</span></td>
+              <td>16</td>
+              <td>EGP 10,400</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="stock-bar-wrap" style="width:100px;"><div class="stock-bar green" style="width:22%;"></div></div>
+                  <span style="font-size:12px;color:var(--white);">21.5%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="color:var(--gray);">3</td>
+              <td><span class="order-id">Giza</span></td>
+              <td>10</td>
+              <td>EGP 6,530</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="stock-bar-wrap" style="width:100px;"><div class="stock-bar yellow" style="width:14%;"></div></div>
+                  <span style="font-size:12px;color:var(--white);">13.5%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="color:var(--gray);">4</td>
+              <td><span class="order-id">Mansoura</span></td>
+              <td>6</td>
+              <td>EGP 3,900</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="stock-bar-wrap" style="width:100px;"><div class="stock-bar yellow" style="width:8%;"></div></div>
+                  <span style="font-size:12px;color:var(--white);">8.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="color:var(--gray);">5</td>
+              <td><span class="order-id">Tanta</span></td>
+              <td>4</td>
+              <td>EGP 2,790</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="stock-bar-wrap" style="width:100px;"><div class="stock-bar red" style="width:6%;"></div></div>
+                  <span style="font-size:12px;color:var(--white);">5.7%</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+    const GOLD = '#c9a96e';
+    const GOLD_BG = 'rgba(201,169,110,0.15)';
+    const BLUE = '#3b82f6';
+    const GRID = 'rgba(255,255,255,0.06)';
+    const LABEL = '#8899aa';
+
+    const baseOpts = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: GRID }, ticks: { color: LABEL, font: { size: 11 } } },
+        y: { grid: { color: GRID }, ticks: { color: LABEL, font: { size: 11 } } }
+      }
+    };
+
+    // Bar chart — Revenue by Category
+    new Chart(document.getElementById('categoryChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Oversized Tees', 'Boxy Fit Tees', 'Sweatpants', "Women's L/S"],
+        datasets: [{
+          label: 'Revenue (EGP)',
+          data: [18400, 12600, 10800, 6520],
+          backgroundColor: GOLD_BG,
+          borderColor: GOLD,
+          borderWidth: 1.5,
+          borderRadius: 4,
+        }]
+      },
+      options: { ...baseOpts }
+    });
+
+    // Line chart — Orders Over Time
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const dt = new Date(); dt.setDate(dt.getDate() - i);
+      days.push(dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+    }
+    new Chart(document.getElementById('ordersChart'), {
+      type: 'line',
+      data: {
+        labels: days,
+        datasets: [{
+          label: 'Orders',
+          data: [4, 7, 5, 9, 6, 11, 8],
+          borderColor: BLUE,
+          backgroundColor: 'rgba(59,130,246,0.08)',
+          borderWidth: 2,
+          pointBackgroundColor: BLUE,
+          pointRadius: 4,
+          tension: 0.35,
+          fill: true,
+        }]
+      },
+      options: { ...baseOpts }
+    });
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

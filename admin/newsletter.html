@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Newsletter</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    .camp-tab { transition: color 0.2s, border-color 0.2s; }
+    .camp-tab-content { display: none; flex-direction: column; gap: 18px; padding: 24px; }
+    .camp-tab-content.active { display: flex; }
+    .camp-field label { display:block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);margin-bottom:7px; }
+    .camp-field input, .camp-field select, .camp-field textarea { width:100%;padding:10px 14px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--white);font-size:13px;font-family:var(--font);outline:none;transition:border-color 0.2s; }
+    .camp-field input:focus, .camp-field select:focus, .camp-field textarea:focus { border-color:var(--gold); }
+    .camp-field select option { background:#0d1b2e; }
+    .camp-field textarea { resize:vertical;line-height:1.6; }
+    .recip-row { display:flex;align-items:center;gap:12px;padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border); }
+    .modal-wrap { background:var(--navy-card);border:1px solid var(--border);width:680px;max-width:calc(100vw - 32px);max-height:90vh;overflow-y:auto;display:flex;flex-direction:column; }
+    .modal-head { display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border); }
+    .modal-head h3 { font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white); }
+    .modal-tabs { display:flex;border-bottom:1px solid var(--border); }
+    .modal-foot { display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-top:1px solid var(--border);background:var(--navy-card); }
+    .toast { position:fixed;bottom:28px;right:28px;background:var(--green);color:#fff;padding:12px 20px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:opacity 0.4s; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Newsletter</h1>
+          <p class="page-sub">Manage subscribers and send campaigns.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-add" onclick="openCampaignModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Campaign
+          </button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="mini-stats-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="mini-stat-card"><span class="mini-stat-label">Total Subscribers</span><span class="mini-stat-value">142</span></div>
+        <div class="mini-stat-card"><span class="mini-stat-label">Active</span><span class="mini-stat-value" style="color:var(--green);">138</span></div>
+        <div class="mini-stat-card"><span class="mini-stat-label">Unsubscribed</span><span class="mini-stat-value" style="color:var(--red);">4</span></div>
+      </div>
+
+      <!-- SUBSCRIBERS TABLE -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>Subscribers</h3>
+          <div class="search-input-wrap" style="max-width:240px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="search-input" id="nl-search" type="text" placeholder="Search subscribers..." />
+          </div>
+        </div>
+        <table class="admin-table">
+          <thead><tr><th>Email</th><th>Name</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+          <tbody id="nl-tbody">
+            <tr><td>ahmed.m@gmail.com</td><td>Ahmed Mostafa</td><td><span class="status-badge delivered">Active</span></td><td>Jan 2025</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>sara.k@hotmail.com</td><td>Sara Khalil</td><td><span class="status-badge delivered">Active</span></td><td>Dec 2024</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>omar.fathy@gmail.com</td><td>Omar Fathy</td><td><span class="status-badge delivered">Active</span></td><td>Feb 2025</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>nour.h@yahoo.com</td><td>Nour Hassan</td><td><span class="status-badge cancelled">Unsubscribed</span></td><td>Nov 2024</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>youssef.a@gmail.com</td><td>Youssef Adel</td><td><span class="status-badge delivered">Active</span></td><td>Mar 2025</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>layla.i@gmail.com</td><td>Layla Ibrahim</td><td><span class="status-badge delivered">Active</span></td><td>Oct 2024</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>karim.s@hotmail.com</td><td>Karim Samir</td><td><span class="status-badge delivered">Active</span></td><td>Apr 2025</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>dina.r@gmail.com</td><td>Dina Ramzy</td><td><span class="status-badge cancelled">Unsubscribed</span></td><td>May 2025</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>mahmoud.t@yahoo.com</td><td>Mahmoud Tarek</td><td><span class="status-badge delivered">Active</span></td><td>Sep 2024</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+            <tr><td>hana.w@gmail.com</td><td>Hana Wael</td><td><span class="status-badge delivered">Active</span></td><td>Jun 2025</td><td><button class="btn-reject" onclick="if(confirm('Remove?'))this.closest('tr').remove()">Remove</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SENT CAMPAIGNS LOG -->
+      <div id="campaigns-log" style="margin-top:24px;display:none;">
+        <div class="table-card">
+          <div class="table-card-header"><h3>Sent Campaigns</h3></div>
+          <table class="admin-table">
+            <thead><tr><th>Campaign</th><th>Subject</th><th>Recipients</th><th>Sent At</th><th>Status</th></tr></thead>
+            <tbody id="campaigns-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CAMPAIGN MODAL -->
+  <div id="campaign-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:300;align-items:center;justify-content:center;">
+    <div class="modal-wrap">
+
+      <div class="modal-head">
+        <h3>New Campaign</h3>
+        <button onclick="closeCampaignModal()" style="background:none;border:none;color:var(--gray);cursor:pointer;display:flex;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="camp-tab" id="tab-btn-compose" onclick="switchTab('compose')" style="padding:12px 20px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:none;border:none;border-bottom:2px solid var(--gold);color:var(--gold);cursor:pointer;">Compose</button>
+        <button class="camp-tab" id="tab-btn-preview" onclick="switchTab('preview')" style="padding:12px 20px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:none;border:none;border-bottom:2px solid transparent;color:var(--gray);cursor:pointer;">Preview</button>
+        <button class="camp-tab" id="tab-btn-recipients" onclick="switchTab('recipients')" style="padding:12px 20px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:none;border:none;border-bottom:2px solid transparent;color:var(--gray);cursor:pointer;">Recipients</button>
+      </div>
+
+      <!-- Compose -->
+      <div id="tab-compose" class="camp-tab-content active">
+        <div class="camp-field"><label>Campaign Name</label><input id="camp-name" type="text" placeholder="e.g. Summer Drop 2025" /></div>
+        <div class="camp-field"><label>Email Subject</label><input id="camp-subject" type="text" placeholder="e.g. 🔥 New Drop — Don't Miss Out" oninput="updatePreview()" /></div>
+        <div class="camp-field">
+          <label>Template</label>
+          <select id="camp-template" onchange="applyTemplate()">
+            <option value="">— Blank —</option>
+            <option value="new-drop">New Drop Announcement</option>
+            <option value="flash-sale">Flash Sale</option>
+            <option value="restock">Restock Alert</option>
+            <option value="welcome">Welcome Email</option>
+          </select>
+        </div>
+        <div class="camp-field"><label>Message Body</label><textarea id="camp-body" rows="8" placeholder="Write your email content here..." oninput="updatePreview()"></textarea></div>
+        <div class="camp-field"><label>CTA Button Text</label><input id="camp-cta" type="text" value="SHOP NOW" oninput="updatePreview()" /></div>
+      </div>
+
+      <!-- Preview -->
+      <div id="tab-preview" class="camp-tab-content">
+        <div style="background:#fff;color:#111;padding:32px;font-family:Arial,sans-serif;max-width:560px;margin:0 auto;border:1px solid #eee;">
+          <div style="background:#0d1b2e;padding:20px;text-align:center;margin-bottom:24px;">
+            <span style="font-size:22px;font-weight:900;letter-spacing:0.1em;color:#e8d4a2;">VIREX</span>
+          </div>
+          <h2 id="prev-subject" style="font-size:20px;font-weight:700;margin-bottom:16px;color:#0d1b2e;">Your Subject Here</h2>
+          <div id="prev-body" style="font-size:14px;line-height:1.7;color:#444;white-space:pre-wrap;margin-bottom:24px;">Your message will appear here...</div>
+          <div style="text-align:center;margin-bottom:24px;">
+            <span id="prev-cta" style="display:inline-block;background:#0d1b2e;color:#e8d4a2;padding:12px 28px;font-weight:700;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;">SHOP NOW</span>
+          </div>
+          <div style="border-top:1px solid #eee;padding-top:16px;font-size:11px;color:#999;text-align:center;">© 2025 VIREX · Cairo, Egypt · <a href="#" style="color:#999;">Unsubscribe</a></div>
+        </div>
+      </div>
+
+      <!-- Recipients -->
+      <div id="tab-recipients" class="camp-tab-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <p style="font-size:13px;color:var(--gray);">Select who receives this campaign:</p>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--white);cursor:pointer;">
+            <input type="checkbox" id="select-all-recip" onchange="toggleAllRecipients(this.checked)" />
+            Select All Active
+          </label>
+        </div>
+        <div id="recipients-list" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;"></div>
+      </div>
+
+      <div class="modal-foot">
+        <span id="camp-recipient-count" style="font-size:12px;color:var(--gray);">0 recipients selected</span>
+        <div style="display:flex;gap:10px;">
+          <button onclick="closeCampaignModal()" style="padding:9px 18px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:transparent;border:1px solid var(--border);color:var(--gray);cursor:pointer;font-family:var(--font);">Cancel</button>
+          <button onclick="sendCampaign()" class="btn-add" style="padding:9px 20px;font-size:11px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Campaign
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Topbar
+    document.getElementById('sidebar-toggle').addEventListener('click', function() {
+      if (window.innerWidth <= 768) document.getElementById('sidebar').classList.toggle('open');
+      else document.body.classList.toggle('sidebar-collapsed');
+    });
+    document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
+
+    // Subscriber search
+    document.getElementById('nl-search').addEventListener('input', function() {
+      var q = this.value.toLowerCase();
+      document.querySelectorAll('#nl-tbody tr').forEach(function(row) {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    // Templates
+    var TEMPLATES = {
+      'new-drop':  { subject: '🔥 New Drop Just Landed — Shop Now', body: 'Hey,\n\nThe wait is over. Our latest collection just dropped and it\'s selling fast.\n\nNew styles, same uncompromising quality. Be the first to grab yours before they\'re gone.\n\nShop the new drop now 👇' },
+      'flash-sale':{ subject: '⚡ Flash Sale — Up to 30% OFF (Today Only)', body: 'Hey,\n\nFor the next 24 hours only, get up to 30% off on selected items.\n\nUse code VIREX30 at checkout.\n\nDon\'t sleep on this — sale ends at midnight.' },
+      'restock':   { subject: '✅ Back in Stock — Your Favorites Are Here', body: 'Hey,\n\nGood news! Some of our most popular pieces are back in stock.\n\nThese sell out fast, so don\'t wait too long.' },
+      'welcome':   { subject: '👋 Welcome to VIREX — Here\'s 10% Off', body: 'Hey,\n\nWelcome to the VIREX family.\n\nAs a thank you for subscribing, here\'s 10% off your first order.\n\nUse code WELCOME10 at checkout. Valid for 7 days.' }
+    };
+
+    var SUBSCRIBERS = [
+      { email:'ahmed.m@gmail.com',    name:'Ahmed Mostafa', active:true },
+      { email:'sara.k@hotmail.com',   name:'Sara Khalil',   active:true },
+      { email:'omar.fathy@gmail.com', name:'Omar Fathy',    active:true },
+      { email:'nour.h@yahoo.com',     name:'Nour Hassan',   active:false },
+      { email:'youssef.a@gmail.com',  name:'Youssef Adel',  active:true },
+      { email:'layla.i@gmail.com',    name:'Layla Ibrahim', active:true },
+      { email:'karim.s@hotmail.com',  name:'Karim Samir',   active:true },
+      { email:'dina.r@gmail.com',     name:'Dina Ramzy',    active:false },
+      { email:'mahmoud.t@yahoo.com',  name:'Mahmoud Tarek', active:true },
+      { email:'hana.w@gmail.com',     name:'Hana Wael',     active:true },
+    ];
+
+    var CAMPAIGNS_KEY = 'virex_campaigns';
+    var activeTab = 'compose';
+
+    function openCampaignModal() {
+      document.getElementById('campaign-modal').style.display = 'flex';
+      switchTab('compose');
+      renderRecipients();
+      loadCampaignsLog();
+    }
+
+    function closeCampaignModal() {
+      document.getElementById('campaign-modal').style.display = 'none';
+    }
+
+    document.getElementById('campaign-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeCampaignModal();
+    });
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['compose','preview','recipients'].forEach(function(t) {
+        var el = document.getElementById('tab-' + t);
+        var btn = document.getElementById('tab-btn-' + t);
+        el.classList.toggle('active', t === tab);
+        btn.style.color = t === tab ? 'var(--gold)' : 'var(--gray)';
+        btn.style.borderBottom = t === tab ? '2px solid var(--gold)' : '2px solid transparent';
+      });
+      if (tab === 'preview') updatePreview();
+      if (tab === 'recipients') renderRecipients();
+    }
+
+    function applyTemplate() {
+      var key = document.getElementById('camp-template').value;
+      if (!key || !TEMPLATES[key]) return;
+      document.getElementById('camp-subject').value = TEMPLATES[key].subject;
+      document.getElementById('camp-body').value    = TEMPLATES[key].body;
+      updatePreview();
+    }
+
+    function updatePreview() {
+      document.getElementById('prev-subject').textContent = document.getElementById('camp-subject').value || 'Your Subject Here';
+      document.getElementById('prev-body').textContent    = document.getElementById('camp-body').value    || 'Your message will appear here...';
+      document.getElementById('prev-cta').textContent     = document.getElementById('camp-cta').value     || 'SHOP NOW';
+    }
+
+    function renderRecipients() {
+      var list = document.getElementById('recipients-list');
+      list.innerHTML = SUBSCRIBERS.map(function(s) {
+        return '<label class="recip-row" style="cursor:pointer;">' +
+          '<input type="checkbox" class="recip-check" ' + (s.active ? 'checked' : 'disabled') + ' onchange="updateRecipientCount()" />' +
+          '<div style="flex:1;">' +
+            '<p style="font-size:13px;font-weight:600;color:' + (s.active ? 'var(--white)' : 'var(--gray)') + ';margin-bottom:2px;">' + s.name + '</p>' +
+            '<p style="font-size:11px;color:var(--gray);">' + s.email + '</p>' +
+          '</div>' +
+          '<span style="font-size:10px;font-weight:700;padding:2px 8px;' + (s.active ? 'background:rgba(34,197,94,0.12);color:var(--green)' : 'background:rgba(229,62,62,0.1);color:var(--red)') + ';">' + (s.active ? 'Active' : 'Unsubscribed') + '</span>' +
+        '</label>';
+      }).join('');
+      updateRecipientCount();
+    }
+
+    function updateRecipientCount() {
+      var count = document.querySelectorAll('.recip-check:checked').length;
+      document.getElementById('camp-recipient-count').textContent = count + ' recipient' + (count !== 1 ? 's' : '') + ' selected';
+    }
+
+    function toggleAllRecipients(checked) {
+      document.querySelectorAll('.recip-check:not(:disabled)').forEach(function(cb) { cb.checked = checked; });
+      updateRecipientCount();
+    }
+
+    function sendCampaign() {
+      var name    = document.getElementById('camp-name').value.trim();
+      var subject = document.getElementById('camp-subject').value.trim();
+      var body    = document.getElementById('camp-body').value.trim();
+      var selected = document.querySelectorAll('.recip-check:checked');
+      if (!subject) { alert('Please enter an email subject.'); switchTab('compose'); return; }
+      if (!body)    { alert('Please write a message body.');   switchTab('compose'); return; }
+      if (!selected.length) { alert('Please select at least one recipient.'); switchTab('recipients'); return; }
+
+      var campaigns = [];
+      try { campaigns = JSON.parse(localStorage.getItem(CAMPAIGNS_KEY)) || []; } catch(e) {}
+      campaigns.unshift({
+        name: name || 'Untitled Campaign',
+        subject: subject,
+        recipients: selected.length,
+        sentAt: new Date().toLocaleString('en-GB', {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+        status: 'Sent'
+      });
+      localStorage.setItem(CAMPAIGNS_KEY, JSON.stringify(campaigns));
+
+      closeCampaignModal();
+      loadCampaignsLog();
+      showToast('Campaign sent to ' + selected.length + ' subscribers!');
+
+      document.getElementById('camp-name').value = '';
+      document.getElementById('camp-subject').value = '';
+      document.getElementById('camp-body').value = '';
+      document.getElementById('camp-cta').value = 'SHOP NOW';
+      document.getElementById('camp-template').value = '';
+    }
+
+    function loadCampaignsLog() {
+      var campaigns = [];
+      try { campaigns = JSON.parse(localStorage.getItem(CAMPAIGNS_KEY)) || []; } catch(e) {}
+      var log = document.getElementById('campaigns-log');
+      if (!campaigns.length) { log.style.display = 'none'; return; }
+      log.style.display = 'block';
+      document.getElementById('campaigns-tbody').innerHTML = campaigns.map(function(c) {
+        return '<tr><td style="font-weight:600;color:var(--white);">' + c.name + '</td><td>' + c.subject + '</td><td>' + c.recipients + '</td><td>' + c.sentAt + '</td><td><span class="status-badge delivered">' + c.status + '</span></td></tr>';
+      }).join('');
+    }
+
+    function showToast(msg) {
+      var t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function() { t.style.opacity = '0'; setTimeout(function(){ t.remove(); }, 400); }, 3000);
+    }
+
+    loadCampaignsLog();
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

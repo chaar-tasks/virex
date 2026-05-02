@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX � My Referral</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/referral.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/imgi_1_virex-logo.png.jpg" alt="VIREX" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">All Products</a></li>
+        <li><a href="oversized-tees.html">Oversized Tees</a></li>
+        <li><a href="#">Boxy Fit Tees</a></li>
+        <li><a href="#">Sweatpants</a></li>
+        <li><a href="customize.html">Customized</a></li>
+        <li><a href="#">Women's Long Sleeves</a></li>      </ul>
+            <button class="burger-btn" id="burger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+        <div class="nav-icons">
+        <a href="#" class="nav-icon" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <a href="my-account.html" class="nav-icon" aria-label="Account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="#" class="nav-icon" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12l2 7H4L6 2z"/><path d="M4 9v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M9 13c0 1.66 1.34 3 3 3s3-1.34 3-3"/></svg>
+        </a>
+      </div>
+      <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobile-nav">
+    <ul>
+      <li><a href="index.html">All Products</a></li>
+      <li><a href="oversized-tees.html">Oversized Tees</a></li>
+      <li><a href="#">Boxy Fit Tees</a></li>
+      <li><a href="#">Sweatpants</a></li>
+      <li><a href="customize.html">Customized</a></li>
+      <li><a href="#">Women's Long Sleeves</a></li>
+    </ul>
+  </div></div>
+  </nav>
+
+  <main class="referral-page">
+
+    <!-- HERO -->
+    <div class="referral-hero">
+      <span class="section-label">REFERRAL PROGRAM</span>
+      <h1 class="referral-hero-title">SHARE & EARN</h1>
+      <p class="referral-hero-desc">Invite friends to VIREX. They get <strong>EGP 50 off</strong> their first order, and you earn <strong>EGP 100</strong> for every successful referral.</p>
+    </div>
+
+    <!-- YOUR CODE -->
+    <div class="referral-card">
+      <p class="referral-card-label">YOUR REFERRAL CODE</p>
+      <div class="referral-code-display">
+        <span id="ref-code">AHMED10</span>
+        <button class="btn-copy" id="copy-btn" onclick="copyCode()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <p class="referral-share-label">Share via</p>
+      <div class="referral-share-btns">
+        <a href="http://wa.me/?text=Use%20my%20VIREX%20referral%20code%20AHMED10%20to%20get%20EGP%2050%20off%20your%20first%20order!%20Shop%20at%20virexeg.com" target="_blank" class="share-btn whatsapp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://www.instagram.com/virex.egy" target="_blank" class="share-btn instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <button class="share-btn link" onclick="copyLink()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copy Link
+        </button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="referral-stats">
+      <div class="ref-stat-card">
+        <span class="ref-stat-value">7</span>
+        <span class="ref-stat-label">Friends Referred</span>
+      </div>
+      <div class="ref-stat-card">
+        <span class="ref-stat-value">3</span>
+        <span class="ref-stat-label">Successful Orders</span>
+      </div>
+      <div class="ref-stat-card">
+        <span class="ref-stat-value" style="color:var(--gold);">EGP 300</span>
+        <span class="ref-stat-label">Total Earned</span>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-it-works">
+      <h2>HOW IT WORKS</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-num">1</div>
+          <h3>Share Your Code</h3>
+          <p>Send your unique referral code to friends via WhatsApp, Instagram, or any platform.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">2</div>
+          <h3>Friend Orders</h3>
+          <p>Your friend enters your code at checkout and gets EGP 50 off their first order.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">3</div>
+          <h3>You Earn</h3>
+          <p>Once their order is confirmed, you earn EGP 100 credited to your account.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERRAL HISTORY -->
+    <div class="referral-history">
+      <h2>REFERRAL HISTORY</h2>
+      <table class="ref-table">
+        <thead>
+          <tr><th>Friend</th><th>Date</th><th>Status</th><th>Reward</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sara K.</td>
+            <td>Jul 8, 2025</td>
+            <td><span class="ref-status success">Converted</span></td>
+            <td style="color:var(--gold);font-weight:700;">EGP 100</td>
+          </tr>
+          <tr>
+            <td>Omar H.</td>
+            <td>Jul 5, 2025</td>
+            <td><span class="ref-status success">Converted</span></td>
+            <td style="color:var(--gold);font-weight:700;">EGP 100</td>
+          </tr>
+          <tr>
+            <td>Nour A.</td>
+            <td>Jun 28, 2025</td>
+            <td><span class="ref-status success">Converted</span></td>
+            <td style="color:var(--gold);font-weight:700;">EGP 100</td>
+          </tr>
+          <tr>
+            <td>Karim T.</td>
+            <td>Jun 20, 2025</td>
+            <td><span class="ref-status pending">Pending</span></td>
+            <td style="color:var(--gray);">�</td>
+          </tr>
+          <tr>
+            <td>Layla S.</td>
+            <td>Jun 15, 2025</td>
+            <td><span class="ref-status pending">Pending</span></td>
+            <td style="color:var(--gray);">�</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        YOUR CART
+      </h3>
+      <button class="cart-close-btn" id="cart-close" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-body">
+      <div class="cart-empty-state" id="cart-empty-state">
+        <svg class="cart-empty-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p class="cart-empty-text">Your cart is empty.</p>
+      </div>
+    </div>
+    <div class="cart-drawer-footer" id="cart-drawer-footer" style="display:none;">
+      <div class="cart-subtotal-row"><span>Subtotal</span><span id="cart-subtotal">EGP 0</span></div>
+      <p class="cart-shipping-note">Shipping calculated at checkout</p>
+      <a href="checkout.html" class="btn btn-gold cart-checkout-btn">CHECKOUT</a>
+      <button class="cart-continue-btn" id="cart-continue">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function copyCode() {
+      const code = document.getElementById('ref-code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copied!';
+        btn.style.color = 'var(--green)';
+        setTimeout(() => { btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy'; btn.style.color = ''; }, 2000);
+      });
+    }
+    function copyLink() {
+      navigator.clipboard.writeText('https://virexeg.com?ref=AHMED10').then(() => alert('Link copied!'));
+    }
+  </script>
+  <script src="assets/js/intro.js"></script>
+  <script>
+    (function() {
+      var btn = document.getElementById('burger-btn');
+      var nav = document.getElementById('mobile-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        btn.classList.toggle('open');
+        nav.classList.toggle('open');
+        document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+      });
+      // close on link click
+      nav.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          btn.classList.remove('open');
+          nav.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script></body>
+</html>
+
+
+

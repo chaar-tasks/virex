@@ -1,0 +1,704 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account � VIREX</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/account.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/imgi_1_virex-logo.png.jpg" alt="VIREX" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">All Products</a></li>
+        <li><a href="oversized-tees.html">Oversized Tees</a></li>
+        <li><a href="#">Boxy Fit Tees</a></li>
+        <li><a href="#">Sweatpants</a></li>
+        <li><a href="customize.html">Customized</a></li>
+        <li><a href="#">Women's Long Sleeves</a></li>      </ul>
+            <button class="burger-btn" id="burger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+        <div class="nav-icons">
+        <a href="#" class="nav-icon" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <a href="my-account.html" class="nav-icon" aria-label="Account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="#" class="nav-icon" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12l2 7H4L6 2z"/><path d="M4 9v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M9 13c0 1.66 1.34 3 3 3s3-1.34 3-3"/></svg>
+        </a>
+      </div>
+      <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobile-nav">
+    <ul>
+      <li><a href="index.html">All Products</a></li>
+      <li><a href="oversized-tees.html">Oversized Tees</a></li>
+      <li><a href="#">Boxy Fit Tees</a></li>
+      <li><a href="#">Sweatpants</a></li>
+      <li><a href="customize.html">Customized</a></li>
+      <li><a href="#">Women's Long Sleeves</a></li>
+    </ul>
+  </div></div>
+  </nav>
+
+  <!-- ACCOUNT SECTION -->
+  <section class="account-section">
+    <div class="account-container">
+      
+      <!-- SIDEBAR -->
+      <aside class="account-sidebar">
+        <div class="account-user-card">
+          <div class="account-avatar">AM</div>
+          <h3>Ahmed Mostafa</h3>
+          <p>ahmed.m@gmail.com</p>
+        </div>
+        
+        <nav class="account-nav">
+          <a href="#" class="account-nav-item active" data-tab="orders">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            My Orders
+          </a>
+          <a href="#" class="account-nav-item" data-tab="profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </a>
+          <a href="#" class="account-nav-item" data-tab="addresses">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Addresses
+          </a>
+          <a href="wishlist.html" class="account-nav-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Wishlist
+          </a>
+          <a href="#" class="account-nav-item" data-tab="returns">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>
+            Returns
+          </a>
+          <a href="auth.html" class="account-nav-item logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </a>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="account-main">
+
+        <!-- ORDERS TAB -->
+        <div class="account-tab active" id="orders-tab">
+          <div class="account-header">
+            <h2>My Orders</h2>
+            <p>Track and manage your orders</p>
+          </div>
+
+          <div class="orders-list">
+            
+            <!-- Order 1 -->
+            <div class="order-card">
+              <div class="order-header">
+                <div>
+                  <span class="order-id">#VRX-0074</span>
+                  <span class="order-date">12 Jul 2025</span>
+                </div>
+                <span class="order-status pending">Pending</span>
+              </div>
+              <div class="order-items">
+                <div class="order-item">
+                  <img src="assets/images/imgi_3_ppvk480dusy64lyrjvjq.jpg" alt="Product" />
+                  <div class="order-item-info">
+                    <p class="order-item-name">Oversized Tee � Black</p>
+                    <p class="order-item-details">Size: L � Qty: 1</p>
+                  </div>
+                  <span class="order-item-price">EGP 650</span>
+                </div>
+              </div>
+              <div class="order-footer">
+                <div class="order-total">
+                  <span>Total:</span>
+                  <span class="order-total-price">EGP 710</span>
+                </div>
+                <div class="order-actions">
+                  <button class="btn-order-track" onclick="alert('Track order #VRX-0074')">Track Order</button>
+                  <button class="btn-order-details" onclick="toggleOrderDetails(this)">View Details</button>
+                </div>
+              </div>
+              <div class="order-details-panel">
+                <div class="order-detail-row">
+                  <span>Subtotal:</span>
+                  <span>EGP 650</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Shipping:</span>
+                  <span>EGP 60</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Payment:</span>
+                  <span>Cash on Delivery</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Shipping Address:</span>
+                  <span>14 Tahrir St, Dokki, Cairo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order 2 -->
+            <div class="order-card">
+              <div class="order-header">
+                <div>
+                  <span class="order-id">#VRX-0071</span>
+                  <span class="order-date">10 Jul 2025</span>
+                </div>
+                <span class="order-status shipped">Shipped</span>
+              </div>
+              <div class="order-items">
+                <div class="order-item">
+                  <img src="assets/images/imgi_11_gaa3pdynenke2ph1wzhj.jpg" alt="Product" />
+                  <div class="order-item-info">
+                    <p class="order-item-name">Women's Long Sleeve � Navy</p>
+                    <p class="order-item-details">Size: S � Qty: 1</p>
+                  </div>
+                  <span class="order-item-price">EGP 720</span>
+                </div>
+              </div>
+              <div class="order-footer">
+                <div class="order-total">
+                  <span>Total:</span>
+                  <span class="order-total-price">EGP 780</span>
+                </div>
+                <div class="order-actions">
+                  <button class="btn-order-track" onclick="alert('Track order #VRX-0071')">Track Order</button>
+                  <button class="btn-order-details" onclick="toggleOrderDetails(this)">View Details</button>
+                </div>
+              </div>
+              <div class="order-details-panel">
+                <div class="order-detail-row">
+                  <span>Subtotal:</span>
+                  <span>EGP 720</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Shipping:</span>
+                  <span>EGP 60</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Payment:</span>
+                  <span>Cash on Delivery</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Shipping Address:</span>
+                  <span>22 Nasr City, Block 5, Cairo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order 3 -->
+            <div class="order-card">
+              <div class="order-header">
+                <div>
+                  <span class="order-id">#VRX-0066</span>
+                  <span class="order-date">8 Jul 2025</span>
+                </div>
+                <span class="order-status delivered">Delivered</span>
+              </div>
+              <div class="order-items">
+                <div class="order-item">
+                  <img src="assets/images/imgi_3_ppvk480dusy64lyrjvjq.jpg" alt="Product" />
+                  <div class="order-item-info">
+                    <p class="order-item-name">Oversized Tee � Black</p>
+                    <p class="order-item-details">Size: XL � Qty: 1</p>
+                  </div>
+                  <span class="order-item-price">EGP 650</span>
+                </div>
+              </div>
+              <div class="order-footer">
+                <div class="order-total">
+                  <span>Total:</span>
+                  <span class="order-total-price">EGP 710</span>
+                </div>
+                <div class="order-actions">
+                  <button class="btn-order-review" onclick="alert('Write a review')">Write Review</button>
+                  <button class="btn-order-details" onclick="toggleOrderDetails(this)">View Details</button>
+                </div>
+              </div>
+              <div class="order-details-panel">
+                <div class="order-detail-row">
+                  <span>Subtotal:</span>
+                  <span>EGP 650</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Shipping:</span>
+                  <span>EGP 60</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Payment:</span>
+                  <span>Cash on Delivery</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Shipping Address:</span>
+                  <span>30 Heliopolis, Cairo</span>
+                </div>
+                <div class="order-detail-row">
+                  <span>Delivered on:</span>
+                  <span>10 Jul 2025</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div class="account-tab" id="profile-tab">
+          <div class="account-header">
+            <h2>Profile Information</h2>
+            <p>Update your personal details</p>
+          </div>
+
+          <form class="profile-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label>First Name</label>
+                <input type="text" value="Ahmed" />
+              </div>
+              <div class="form-field">
+                <label>Last Name</label>
+                <input type="text" value="Mostafa" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Email Address</label>
+              <input type="email" value="ahmed.m@gmail.com" />
+            </div>
+
+            <div class="form-field">
+              <label>Phone Number</label>
+              <input type="tel" value="+20 100 123 4567" />
+            </div>
+
+            <div class="form-field">
+              <label>Date of Birth</label>
+              <input type="date" value="1995-03-15" />
+            </div>
+
+            <div class="form-divider"></div>
+
+            <h3 class="form-section-title">Change Password</h3>
+
+            <div class="form-field">
+              <label>Current Password</label>
+              <input type="password" placeholder="Enter current password" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>New Password</label>
+                <input type="password" placeholder="Enter new password" />
+              </div>
+              <div class="form-field">
+                <label>Confirm Password</label>
+                <input type="password" placeholder="Confirm new password" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold" onclick="event.preventDefault(); alert('Profile updated!')">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- ADDRESSES TAB -->
+        <div class="account-tab" id="addresses-tab">
+          <div class="account-header">
+            <h2>Saved Addresses</h2>
+            <p>Manage your shipping addresses</p>
+          </div>
+
+          <div class="addresses-grid">
+            
+            <!-- Address 1 -->
+            <div class="address-card default">
+              <div class="address-badge">Default</div>
+              <h4>Home</h4>
+              <p>14 Tahrir St, Dokki<br/>Cairo, Egypt<br/>+20 100 123 4567</p>
+              <div class="address-actions">
+                <button class="btn-address-edit" onclick="alert('Edit address')">Edit</button>
+                <button class="btn-address-delete" onclick="if(confirm('Delete this address?')) alert('Address deleted')">Delete</button>
+              </div>
+            </div>
+
+            <!-- Address 2 -->
+            <div class="address-card">
+              <h4>Work</h4>
+              <p>22 Nasr City, Block 5<br/>Cairo, Egypt<br/>+20 100 123 4567</p>
+              <div class="address-actions">
+                <button class="btn-address-edit" onclick="alert('Edit address')">Edit</button>
+                <button class="btn-address-delete" onclick="if(confirm('Delete this address?')) alert('Address deleted')">Delete</button>
+              </div>
+            </div>
+
+            <!-- Add New Address -->
+            <div class="address-card add-new" onclick="openAddressModal()">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <p>Add New Address</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RETURNS TAB -->
+        <div class="account-tab" id="returns-tab">
+          <div class="account-header">
+            <h2>Returns &amp; Refunds</h2>
+            <p>Request a return for delivered orders</p>
+          </div>
+
+          <!-- EXISTING RETURNS -->
+          <div class="returns-list" id="returns-list">
+
+            <div class="return-card">
+              <div class="return-card-header">
+                <div>
+                  <span class="order-id">#RET-001</span>
+                  <span class="order-date">5 Jul 2025</span>
+                </div>
+                <span class="return-status pending">Pending</span>
+              </div>
+              <div class="return-card-body">
+                <p class="return-order-ref">Order <span>#VRX-0060</span> � Sweatpants � Black / XL</p>
+                <p class="return-reason">Reason: Quality issue</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ELIGIBLE ORDERS TO RETURN -->
+          <div class="account-header" style="margin-top:32px;">
+            <h2 style="font-size:15px;">Eligible for Return</h2>
+            <p>Delivered orders within the return window</p>
+          </div>
+
+          <div class="orders-list">
+            <div class="order-card">
+              <div class="order-header">
+                <div>
+                  <span class="order-id">#VRX-0066</span>
+                  <span class="order-date">8 Jul 2025</span>
+                </div>
+                <span class="order-status delivered">Delivered</span>
+              </div>
+              <div class="order-items">
+                <div class="order-item">
+                  <img src="assets/images/imgi_3_ppvk480dusy64lyrjvjq.jpg" alt="Product" loading="lazy" />
+                  <div class="order-item-info">
+                    <p class="order-item-name">Oversized Tee � Black</p>
+                    <p class="order-item-details">Size: XL � Qty: 1</p>
+                  </div>
+                  <span class="order-item-price">EGP 650</span>
+                </div>
+              </div>
+              <div class="order-footer">
+                <div class="order-total">
+                  <span>Total:</span>
+                  <span class="order-total-price">EGP 710</span>
+                </div>
+                <div class="order-actions">
+                  <button class="btn-order-track" onclick="openReturnModal('#VRX-0066', 'Oversized Tee � Black / XL')">Request Return</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- RETURN REQUEST MODAL -->
+  <div class="modal-overlay" id="return-modal-overlay" onclick="closeReturnModal()"></div>
+  <div class="modal" id="return-modal">
+    <div class="modal-header">
+      <h3>Request Return</h3>
+      <button class="modal-close" onclick="closeReturnModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form class="modal-form" onsubmit="submitReturn(event)">
+      <p id="return-modal-order" style="font-size:12px;color:var(--gray);margin-bottom:20px;"></p>
+      <div class="form-field">
+        <label>Reason for Return</label>
+        <select id="return-reason" style="width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:var(--white);font-size:14px;font-family:var(--font);outline:none;">
+          <option value="" style="background:#0d1b2e;color:#fff;">Select a reason</option>
+          <option style="background:#0d1b2e;color:#fff;">Wrong size</option>
+          <option style="background:#0d1b2e;color:#fff;">Defective item</option>
+          <option style="background:#0d1b2e;color:#fff;">Wrong item received</option>
+          <option style="background:#0d1b2e;color:#fff;">Item not as described</option>
+          <option style="background:#0d1b2e;color:#fff;">Changed mind</option>
+          <option style="background:#0d1b2e;color:#fff;">Damaged in transit</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Additional Notes (optional)</label>
+        <textarea id="return-notes" rows="3" placeholder="Describe the issue..." style="width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:var(--white);font-size:14px;font-family:var(--font);outline:none;resize:vertical;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeReturnModal()">Cancel</button>
+        <button type="submit" class="btn btn-gold">Submit Request</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ADD ADDRESS MODAL -->
+  <div class="modal-overlay" id="address-modal-overlay" onclick="closeAddressModal()"></div>
+  <div class="modal" id="address-modal">
+    <div class="modal-header">
+      <h3>Add New Address</h3>
+      <button class="modal-close" onclick="closeAddressModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form class="modal-form" onsubmit="saveAddress(event)">
+      <div class="form-field">
+        <label>Address Label</label>
+        <input type="text" id="addr-label" placeholder="e.g. Home, Work" />
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" id="addr-fname" placeholder="First name" />
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" id="addr-lname" placeholder="Last name" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Street Address</label>
+        <input type="text" id="addr-street" placeholder="Street, building, apartment" />
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>City</label>
+          <input type="text" id="addr-city" placeholder="City" />
+        </div>
+        <div class="form-field">
+          <label>Governorate</label>
+          <input type="text" id="addr-gov" placeholder="Governorate" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input type="tel" id="addr-phone" placeholder="+20 100 000 0000" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeAddressModal()">Cancel</button>
+        <button type="submit" class="btn btn-gold">Save Address</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/imgi_1_virex-logo.png.jpg" alt="VIREX" class="footer-logo" />
+        <p>Premium streetwear for the underground culture. Bold designs, uncompromising quality.</p>
+        <a href="tel:+201033594836">+20 103 359 4836</a>
+        <div class="social-links">
+          <a href="https://www.instagram.com/virex.egy" target="_blank" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/share/1BpfMChx8V/" target="_blank" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="http://wa.me/201033594836" target="_blank" aria-label="WhatsApp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@virex.egy" target="_blank" aria-label="TikTok">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#">ALL PRODUCTS</a>
+          <a href="#">TECHWEAR</a>
+          <a href="#">SWEATPANTS</a>
+          <a href="#">CUSTOMIZED</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Contact Us</a>
+          <a href="#">Shipping & Delivery</a>
+          <a href="#">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>� 2025 VIREX. All rights reserved. � Premium Streetwear | Egypt</p>
+    </div>
+  </footer>
+
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.account-nav-item[data-tab]').forEach(function(item) {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        var tab = this.dataset.tab;
+        document.querySelectorAll('.account-nav-item').forEach(function(n) { n.classList.remove('active'); });
+        this.classList.add('active');
+        document.querySelectorAll('.account-tab').forEach(function(t) { t.classList.remove('active'); });
+        document.getElementById(tab + '-tab').classList.add('active');
+      });
+    });
+
+    // Toggle order details panel
+    function toggleOrderDetails(btn) {
+      var panel = btn.closest('.order-card').querySelector('.order-details-panel');
+      var isOpen = panel.classList.contains('open');
+      panel.classList.toggle('open');
+      btn.textContent = isOpen ? 'View Details' : 'Hide Details';
+    }
+
+    // Return modal
+    function openReturnModal(orderId, product) {
+      document.getElementById('return-modal-order').textContent = 'Order ' + orderId + ' � ' + product;
+      document.getElementById('return-modal').dataset.orderId = orderId;
+      document.getElementById('return-modal').dataset.product = product;
+      var overlay = document.getElementById('return-modal-overlay');
+      var modal = document.getElementById('return-modal');
+      overlay.style.display = 'block';
+      modal.style.display = 'block';
+      setTimeout(function() { overlay.classList.add('open'); modal.classList.add('open'); }, 10);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReturnModal() {
+      var overlay = document.getElementById('return-modal-overlay');
+      var modal = document.getElementById('return-modal');
+      overlay.classList.remove('open');
+      modal.classList.remove('open');
+      setTimeout(function() { overlay.style.display = ''; modal.style.display = ''; }, 260);
+      document.body.style.overflow = '';
+    }
+
+    function submitReturn(e) {
+      e.preventDefault();
+      var reason = document.getElementById('return-reason').value;
+      if (!reason) { alert('Please select a reason.'); return; }
+      var modal = document.getElementById('return-modal');
+      var orderId = modal.dataset.orderId;
+      var product = modal.dataset.product;
+
+      // Add to returns list
+      var list = document.getElementById('returns-list');
+      var retId = '#RET-00' + (list.querySelectorAll('.return-card').length + 2);
+      var today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+      var card = document.createElement('div');
+      card.className = 'return-card';
+      card.innerHTML =
+        '<div class="return-card-header">' +
+          '<div><span class="order-id">' + retId + '</span><span class="order-date">' + today + '</span></div>' +
+          '<span class="return-status pending">Pending</span>' +
+        '</div>' +
+        '<div class="return-card-body">' +
+          '<p class="return-order-ref">Order <span>' + orderId + '</span> � ' + product + '</p>' +
+          '<p class="return-reason">Reason: ' + reason + '</p>' +
+        '</div>';
+      list.appendChild(card);
+      closeReturnModal();
+    }
+
+    // Address modal
+    function openAddressModal() {
+      var overlay = document.getElementById('address-modal-overlay');
+      var modal = document.getElementById('address-modal');
+      if (!overlay || !modal) { alert('Modal not found'); return; }
+      overlay.style.display = 'block';
+      modal.style.display = 'block';
+      setTimeout(function() {
+        overlay.classList.add('open');
+        modal.classList.add('open');
+      }, 10);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAddressModal() {
+      var overlay = document.getElementById('address-modal-overlay');
+      var modal = document.getElementById('address-modal');
+      overlay.classList.remove('open');
+      modal.classList.remove('open');
+      setTimeout(function() {
+        overlay.style.display = '';
+        modal.style.display = '';
+      }, 260);
+      document.body.style.overflow = '';
+    }
+
+    function saveAddress(e) {
+      e.preventDefault();
+      var label = document.getElementById('addr-label').value || 'New Address';
+      var street = document.getElementById('addr-street').value;
+      var city = document.getElementById('addr-city').value;
+      var phone = document.getElementById('addr-phone').value;
+
+      // Insert new address card before the "add new" card
+      var grid = document.querySelector('.addresses-grid');
+      var addNewCard = grid.querySelector('.add-new');
+      var card = document.createElement('div');
+      card.className = 'address-card';
+      card.innerHTML =
+        '<h4>' + label + '</h4>' +
+        '<p>' + street + '<br/>' + city + ', Egypt<br/>' + phone + '</p>' +
+        '<div class="address-actions">' +
+          '<button class="btn-address-edit" onclick="alert(\'Edit address\')">Edit</button>' +
+          '<button class="btn-address-delete" onclick="if(confirm(\'Delete this address?\')) this.closest(\'.address-card\').remove()">Delete</button>' +
+        '</div>';
+      grid.insertBefore(card, addNewCard);
+      closeAddressModal();
+    }
+  </script>
+  <script src="assets/js/intro.js"></script>
+  <script>
+    (function() {
+      var btn = document.getElementById('burger-btn');
+      var nav = document.getElementById('mobile-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        btn.classList.toggle('open');
+        nav.classList.toggle('open');
+        document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+      });
+      // close on link click
+      nav.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          btn.classList.remove('open');
+          nav.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script></body>
+</html>
+
+
+

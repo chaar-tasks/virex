@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Referral Program</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    .ref-code { display: inline-block; background: rgba(139,92,246,0.18); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: .5px; font-family: monospace; }
+    .ref-bar-wrap { background: rgba(255,255,255,0.07); border-radius: 20px; height: 6px; width: 100px; overflow: hidden; }
+    .ref-bar { height: 100%; border-radius: 20px; background: linear-gradient(90deg, #c9a84c, #e8c96a); transition: width .3s; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Referral Program</h1>
+          <p class="page-sub">Manage customer referral codes and rewards</p>
+        </div>
+        <button class="btn-add" onclick="alert('Add Referral Code modal coming soon!')">+ Add Referral Code</button>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-label">Total Referrals</div>
+          <div class="stat-value">23</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Codes</div>
+          <div class="stat-value">61</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Rewards Paid</div>
+          <div class="stat-value">EGP 2,300</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Conversion Rate</div>
+          <div class="stat-value">38%</div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Ref Code</th>
+              <th>Referrals</th>
+              <th>Conversions</th>
+              <th>Progress (/ 10)</th>
+              <th>Reward Earned</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ahmed Mostafa</td>
+              <td><span class="ref-code">AHMED10</span></td>
+              <td>7</td>
+              <td>3</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:70%"></div></div></td>
+              <td>EGP 300</td>
+              <td><span class="status-badge delivered">Active</span></td>
+            </tr>
+            <tr>
+              <td>Sara Khalil</td>
+              <td><span class="ref-code">SARA20</span></td>
+              <td>4</td>
+              <td>2</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:40%"></div></div></td>
+              <td>EGP 200</td>
+              <td><span class="status-badge delivered">Active</span></td>
+            </tr>
+            <tr>
+              <td>Omar Hassan</td>
+              <td><span class="ref-code">OMAR15</span></td>
+              <td>10</td>
+              <td>5</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:100%"></div></div></td>
+              <td>EGP 500</td>
+              <td><span class="status-badge delivered">Active</span></td>
+            </tr>
+            <tr>
+              <td>Nour Adel</td>
+              <td><span class="ref-code">NOUR5</span></td>
+              <td>2</td>
+              <td>0</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:20%"></div></div></td>
+              <td>EGP 0</td>
+              <td><span class="status-badge pending">Inactive</span></td>
+            </tr>
+            <tr>
+              <td>Youssef Tarek</td>
+              <td><span class="ref-code">YOUSSEF</span></td>
+              <td>6</td>
+              <td>3</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:60%"></div></div></td>
+              <td>EGP 300</td>
+              <td><span class="status-badge delivered">Active</span></td>
+            </tr>
+            <tr>
+              <td>Mona Samir</td>
+              <td><span class="ref-code">MONA25</span></td>
+              <td>8</td>
+              <td>4</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:80%"></div></div></td>
+              <td>EGP 400</td>
+              <td><span class="status-badge delivered">Active</span></td>
+            </tr>
+            <tr>
+              <td>Karim Fathy</td>
+              <td><span class="ref-code">KARIM30</span></td>
+              <td>3</td>
+              <td>1</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:30%"></div></div></td>
+              <td>EGP 100</td>
+              <td><span class="status-badge pending">Inactive</span></td>
+            </tr>
+            <tr>
+              <td>Dina Mahmoud</td>
+              <td><span class="ref-code">DINA50</span></td>
+              <td>5</td>
+              <td>2</td>
+              <td><div class="ref-bar-wrap"><div class="ref-bar" style="width:50%"></div></div></td>
+              <td>EGP 200</td>
+              <td><span class="status-badge delivered">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

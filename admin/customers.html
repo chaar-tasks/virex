@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Customers</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/images/imgi_1_virex-logo.png.jpg" alt="VIREX" />
+      <span class="sidebar-badge">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <span class="nav-group-label">MAIN</span>
+        <a href="index.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Orders
+          <span class="nav-badge">6</span>
+        </a>
+        <a href="products.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Products
+        </a>
+        <a href="customers.html" class="nav-item active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Customers
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">STORE</span>
+        <a href="inventory.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Inventory
+        </a>
+        <a href="discounts.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Discounts
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">ANALYTICS</span>
+        <a href="analytics.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </a>
+        <a href="returns.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          Returns
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">CONTENT</span>
+        <a href="reviews.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Reviews
+        </a>
+        <a href="messages.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Messages
+          <span class="nav-badge">3</span>
+        </a>
+        <a href="newsletter.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Newsletter
+        </a>
+        <a href="banners.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Banners
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">SYSTEM</span>
+        <a href="settings.html" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="../index.html" class="nav-item" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Store
+        </a>
+      </div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">A</div>
+      <div class="sidebar-user-info"><p>Admin</p><span>admin@virex.com</span></div>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Customers</h1>
+          <p class="page-sub">View and manage your customer base.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" id="cust-search" type="text" placeholder="Search by name, email or phone..." />
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:44px;"></th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Orders</th>
+              <th>Total Spent</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="cust-tbody">
+            <tr>
+              <td><div class="cust-avatar" style="background:#3b82f6;">AM</div></td>
+              <td><span class="order-id">Ahmed Mostafa</span></td>
+              <td>ahmed.m@gmail.com</td>
+              <td>+20 100 123 4567</td>
+              <td>5</td>
+              <td>EGP 3,250</td>
+              <td>Jan 2025</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#8b5cf6;">SK</div></td>
+              <td><span class="order-id">Sara Khalil</span></td>
+              <td>sara.k@hotmail.com</td>
+              <td>+20 111 234 5678</td>
+              <td>8</td>
+              <td>EGP 5,840</td>
+              <td>Dec 2024</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#22c55e;">OF</div></td>
+              <td><span class="order-id">Omar Fathy</span></td>
+              <td>omar.fathy@gmail.com</td>
+              <td>+20 122 345 6789</td>
+              <td>3</td>
+              <td>EGP 2,670</td>
+              <td>Feb 2025</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#c9a96e;">NH</div></td>
+              <td><span class="order-id">Nour Hassan</span></td>
+              <td>nour.h@yahoo.com</td>
+              <td>+20 100 456 7890</td>
+              <td>6</td>
+              <td>EGP 4,320</td>
+              <td>Nov 2024</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#e53e3e;">YA</div></td>
+              <td><span class="order-id">Youssef Adel</span></td>
+              <td>youssef.a@gmail.com</td>
+              <td>+20 111 567 8901</td>
+              <td>4</td>
+              <td>EGP 3,560</td>
+              <td>Mar 2025</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#3b82f6;">LI</div></td>
+              <td><span class="order-id">Layla Ibrahim</span></td>
+              <td>layla.i@gmail.com</td>
+              <td>+20 122 678 9012</td>
+              <td>7</td>
+              <td>EGP 5,060</td>
+              <td>Oct 2024</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#8b5cf6;">KS</div></td>
+              <td><span class="order-id">Karim Samir</span></td>
+              <td>karim.s@hotmail.com</td>
+              <td>+20 100 789 0123</td>
+              <td>2</td>
+              <td>EGP 1,780</td>
+              <td>Apr 2025</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#22c55e;">DR</div></td>
+              <td><span class="order-id">Dina Ramzy</span></td>
+              <td>dina.r@gmail.com</td>
+              <td>+20 111 890 1234</td>
+              <td>1</td>
+              <td>EGP 720</td>
+              <td>May 2025</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#c9a96e;">MT</div></td>
+              <td><span class="order-id">Mahmoud Tarek</span></td>
+              <td>mahmoud.t@yahoo.com</td>
+              <td>+20 122 901 2345</td>
+              <td>9</td>
+              <td>EGP 6,850</td>
+              <td>Sep 2024</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="cust-avatar" style="background:#e53e3e;">HW</div></td>
+              <td><span class="order-id">Hana Wael</span></td>
+              <td>hana.w@gmail.com</td>
+              <td>+20 100 012 3456</td>
+              <td>3</td>
+              <td>EGP 2,160</td>
+              <td>Jun 2025</td>
+              <td class="table-actions">
+                <button class="btn-icon-edit" title="View"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- CUSTOMER DETAIL DRAWER -->
+  <div class="modal-overlay" id="cust-overlay"></div>
+  <div class="modal-drawer" id="cust-drawer" role="dialog" aria-modal="true" aria-labelledby="cust-drawer-title">
+    <div class="modal-header">
+      <h3 id="cust-drawer-title">Customer</h3>
+      <button class="modal-close" id="cust-close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Avatar + name -->
+      <div style="display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div id="cd-avatar" class="cust-avatar" style="width:52px;height:52px;font-size:16px;flex-shrink:0;"></div>
+        <div>
+          <p id="cd-name" style="font-size:16px;font-weight:700;color:var(--white);margin-bottom:4px;"></p>
+          <p id="cd-email" style="font-size:12px;color:var(--gray);"></p>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="modal-section-title">Contact Info</p>
+        <div class="modal-info-grid">
+          <div class="modal-info-item">
+            <label>Phone</label>
+            <p id="cd-phone">—</p>
+          </div>
+          <div class="modal-info-item">
+            <label>Joined</label>
+            <p id="cd-joined">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div>
+        <p class="modal-section-title">Order Stats</p>
+        <div class="modal-info-grid">
+          <div class="modal-info-item">
+            <label>Total Orders</label>
+            <p id="cd-orders" style="font-size:20px;font-weight:800;color:var(--white);">—</p>
+          </div>
+          <div class="modal-info-item">
+            <label>Total Spent</label>
+            <p id="cd-spent" style="font-size:20px;font-weight:800;color:var(--gold);">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div>
+        <p class="modal-section-title">Actions</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn-add" style="width:100%;justify-content:center;text-align:center;" onclick="alert('Email sent!')">
+            Send Email
+          </button>
+          <button class="btn-cancel" style="width:100%;text-align:center;" onclick="if(confirm('Block this customer?')) alert('Customer blocked.')">
+            Block Customer
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+    document.getElementById('cust-search').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('#cust-tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    // Customer View Drawer
+    const custOverlay = document.getElementById('cust-overlay');
+    const custDrawer  = document.getElementById('cust-drawer');
+
+    function openCustDrawer(row) {
+      const cells   = row.cells;
+      const avatar  = cells[0].querySelector('.cust-avatar');
+      const name    = cells[1].querySelector('.order-id').textContent.trim();
+      const email   = cells[2].textContent.trim();
+      const phone   = cells[3].textContent.trim();
+      const orders  = cells[4].textContent.trim();
+      const spent   = cells[5].textContent.trim();
+      const joined  = cells[6].textContent.trim();
+      const initials = avatar ? avatar.textContent.trim() : name.slice(0,2).toUpperCase();
+      const color    = avatar ? avatar.style.background : '#c9a96e';
+
+      document.getElementById('cd-avatar').textContent   = initials;
+      document.getElementById('cd-avatar').style.background = color;
+      document.getElementById('cd-name').textContent     = name;
+      document.getElementById('cd-email').textContent    = email;
+      document.getElementById('cd-phone').textContent    = phone;
+      document.getElementById('cd-orders').textContent   = orders;
+      document.getElementById('cd-spent').textContent    = spent;
+      document.getElementById('cd-joined').textContent   = joined;
+      document.getElementById('cust-drawer-title').textContent = name;
+
+      custOverlay.classList.add('open');
+      custDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCustDrawer() {
+      custOverlay.classList.remove('open');
+      custDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    custOverlay.addEventListener('click', closeCustDrawer);
+    document.getElementById('cust-close').addEventListener('click', closeCustDrawer);
+
+    document.querySelectorAll('#cust-tbody .btn-icon-edit').forEach(btn => {
+      btn.addEventListener('click', function() {
+        openCustDrawer(this.closest('tr'));
+      });
+    });
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+

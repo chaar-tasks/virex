@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIREX Admin — Orders</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search orders, products..." />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-notif-dot"></span>
+        </button>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="admin-content">
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Orders</h1>
+          <p class="page-sub">Manage and track all customer orders.</p>
+        </div>
+      </div>
+
+      <!-- MINI STATS -->
+      <div class="mini-stats-row">
+        <div class="mini-stat-card">
+          <span class="mini-stat-label">Total Orders</span>
+          <span class="mini-stat-value">74</span>
+        </div>
+        <div class="mini-stat-card">
+          <span class="mini-stat-label">Pending</span>
+          <span class="mini-stat-value" style="color: var(--gold);">6</span>
+        </div>
+        <div class="mini-stat-card">
+          <span class="mini-stat-label">Shipped</span>
+          <span class="mini-stat-value" style="color: var(--purple);">18</span>
+        </div>
+        <div class="mini-stat-card">
+          <span class="mini-stat-label">Revenue</span>
+          <span class="mini-stat-value" style="color: var(--green);">EGP 48,320</span>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Search by order ID or customer..." />
+        </div>
+        <select class="filter-select" id="status-filter">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <input class="filter-date" type="date" title="From date" />
+        <input class="filter-date" type="date" title="To date" />
+      </div>
+
+      <!-- ORDERS TABLE -->
+      <div class="table-card" style="margin-top: 0;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Products</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>City</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="order-id">#VRX-0074</span></td>
+              <td>Ahmed Mostafa</td>
+              <td>Oversized Tee — Black / L</td>
+              <td>EGP 650</td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>Cairo</td>
+              <td>12 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0073</span></td>
+              <td>Sara Khalil</td>
+              <td>Boxy Fit Tee — White / M</td>
+              <td>EGP 580</td>
+              <td><span class="status-badge delivered">Delivered</span></td>
+              <td>Alexandria</td>
+              <td>11 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0072</span></td>
+              <td>Omar Fathy</td>
+              <td>Sweatpants — Grey / XL</td>
+              <td>EGP 890</td>
+              <td><span class="status-badge shipped">Shipped</span></td>
+              <td>Giza</td>
+              <td>11 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0071</span></td>
+              <td>Nour Hassan</td>
+              <td>Women's Long Sleeve — Navy / S</td>
+              <td>EGP 720</td>
+              <td><span class="status-badge confirmed">Confirmed</span></td>
+              <td>Cairo</td>
+              <td>10 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0070</span></td>
+              <td>Youssef Adel</td>
+              <td>Oversized Tee — Olive / M × 2</td>
+              <td>EGP 1,300</td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>Mansoura</td>
+              <td>10 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0069</span></td>
+              <td>Layla Ibrahim</td>
+              <td>Boxy Fit Tee — Beige / S</td>
+              <td>EGP 580</td>
+              <td><span class="status-badge delivered">Delivered</span></td>
+              <td>Cairo</td>
+              <td>9 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0068</span></td>
+              <td>Karim Samir</td>
+              <td>Sweatpants — Black / L</td>
+              <td>EGP 890</td>
+              <td><span class="status-badge shipped">Shipped</span></td>
+              <td>Alexandria</td>
+              <td>9 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0067</span></td>
+              <td>Dina Ramzy</td>
+              <td>Women's Long Sleeve — White / M</td>
+              <td>EGP 720</td>
+              <td><span class="status-badge cancelled">Cancelled</span></td>
+              <td>Tanta</td>
+              <td>8 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0066</span></td>
+              <td>Mahmoud Tarek</td>
+              <td>Oversized Tee — Black / XL</td>
+              <td>EGP 650</td>
+              <td><span class="status-badge delivered">Delivered</span></td>
+              <td>Cairo</td>
+              <td>8 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0065</span></td>
+              <td>Hana Wael</td>
+              <td>Boxy Fit Tee — Black / L</td>
+              <td>EGP 580</td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>Suez</td>
+              <td>7 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0064</span></td>
+              <td>Tarek Nabil</td>
+              <td>Sweatpants — Navy / M</td>
+              <td>EGP 890</td>
+              <td><span class="status-badge shipped">Shipped</span></td>
+              <td>Giza</td>
+              <td>7 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0063</span></td>
+              <td>Rania Sayed</td>
+              <td>Women's Long Sleeve — Olive / S</td>
+              <td>EGP 720</td>
+              <td><span class="status-badge confirmed">Confirmed</span></td>
+              <td>Cairo</td>
+              <td>6 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0062</span></td>
+              <td>Amr Gamal</td>
+              <td>Oversized Tee — White / M</td>
+              <td>EGP 650</td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>Ismailia</td>
+              <td>6 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0061</span></td>
+              <td>Mona Ashraf</td>
+              <td>Boxy Fit Tee — Olive / M × 2</td>
+              <td>EGP 1,160</td>
+              <td><span class="status-badge delivered">Delivered</span></td>
+              <td>Alexandria</td>
+              <td>5 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+            <tr>
+              <td><span class="order-id">#VRX-0060</span></td>
+              <td>Sherif Lotfy</td>
+              <td>Sweatpants — Black / XL</td>
+              <td>EGP 890</td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>Cairo</td>
+              <td>5 Jul 2025</td>
+              <td><button class="btn-view">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ORDER DETAIL DRAWER -->
+  <div class="modal-overlay" id="order-overlay"></div>
+  <div class="modal-drawer" id="order-drawer" role="dialog" aria-modal="true" aria-labelledby="order-drawer-title">
+    <div class="modal-header">
+      <h3 id="order-drawer-title">ORDER #VRX-XXXX</h3>
+      <button class="modal-close" id="order-close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- 1. Customer Info -->
+      <div>
+        <p class="modal-section-title">Customer Info</p>
+        <div class="modal-info-grid">
+          <div class="modal-info-item">
+            <label>Name</label>
+            <p id="od-name">—</p>
+          </div>
+          <div class="modal-info-item">
+            <label>Email</label>
+            <p id="od-email">—</p>
+          </div>
+          <div class="modal-info-item">
+            <label>Phone</label>
+            <p id="od-phone">—</p>
+          </div>
+          <div class="modal-info-item">
+            <label>City</label>
+            <p id="od-city">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Order Items -->
+      <div>
+        <p class="modal-section-title">Order Items</p>
+        <div id="od-items"></div>
+      </div>
+
+      <!-- 3. Shipping -->
+      <div>
+        <p class="modal-section-title">Shipping</p>
+        <div class="modal-info-grid">
+          <div class="modal-info-item full" style="grid-column:1/-1">
+            <label>Address</label>
+            <p id="od-address">—</p>
+          </div>
+          <div class="modal-info-item">
+            <label>City</label>
+            <p id="od-ship-city">—</p>
+          </div>
+          <div class="modal-info-item">
+            <label>Shipping Cost</label>
+            <p>EGP 60 — Standard</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Payment -->
+      <div>
+        <p class="modal-section-title">Payment</p>
+        <span class="cod-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Cash on Delivery
+        </span>
+      </div>
+
+      <!-- 5. Order Total -->
+      <div>
+        <p class="modal-section-title">Order Total</p>
+        <div class="modal-total-row"><span>Subtotal</span><span id="od-subtotal">—</span></div>
+        <div class="modal-total-row"><span>Shipping</span><span>EGP 60</span></div>
+        <div class="modal-total-row grand"><span>Total</span><span id="od-total">—</span></div>
+      </div>
+
+      <!-- 6. Status Update -->
+      <div>
+        <p class="modal-section-title">Status Update</p>
+        <div class="modal-status-row">
+          <select class="modal-status-select" id="od-status-select">
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button class="btn-add" style="white-space:nowrap;" onclick="alert('Status updated!')">Update Status</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sidebar toggle
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+    // Date
+    const d = new Date();
+    document.getElementById('topbar-date').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+    // Status filter
+    document.getElementById('status-filter').addEventListener('change', function() {
+      const val = this.value.toLowerCase();
+      document.querySelectorAll('.admin-table tbody tr').forEach(row => {
+        const badge = row.querySelector('.status-badge');
+        if (!val || (badge && badge.classList.contains(val))) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+    // Search
+    document.querySelector('.search-input').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.admin-table tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    // ── Order Drawer ──────────────────────────────────────────────
+    const overlay   = document.getElementById('order-overlay');
+    const drawer    = document.getElementById('order-drawer');
+    const closeBtn  = document.getElementById('order-close');
+
+    // Sample fixed data keyed by order ID
+    const orderExtras = {
+      '#VRX-0074': { email: 'ahmed.mostafa@gmail.com',  phone: '+20 100 123 4567', address: '14 Tahrir St, Dokki' },
+      '#VRX-0073': { email: 'sara.khalil@hotmail.com',  phone: '+20 111 234 5678', address: '7 Corniche Rd, Sidi Gaber' },
+      '#VRX-0072': { email: 'omar.fathy@yahoo.com',     phone: '+20 122 345 6789', address: '3 Pyramids Ave, Haram' },
+      '#VRX-0071': { email: 'nour.hassan@gmail.com',    phone: '+20 100 456 7890', address: '22 Nasr City, Block 5' },
+      '#VRX-0070': { email: 'youssef.adel@gmail.com',   phone: '+20 115 567 8901', address: '9 El Gomhoria St' },
+      '#VRX-0069': { email: 'layla.ibrahim@gmail.com',  phone: '+20 100 678 9012', address: '5 Mohandessin, Giza' },
+      '#VRX-0068': { email: 'karim.samir@outlook.com',  phone: '+20 111 789 0123', address: '18 Stanley Beach Rd' },
+      '#VRX-0067': { email: 'dina.ramzy@gmail.com',     phone: '+20 122 890 1234', address: '11 El Geish St, Tanta' },
+      '#VRX-0066': { email: 'mahmoud.tarek@gmail.com',  phone: '+20 100 901 2345', address: '30 Heliopolis, Cairo' },
+      '#VRX-0065': { email: 'hana.wael@gmail.com',      phone: '+20 115 012 3456', address: '6 Port Tawfiq, Suez' },
+      '#VRX-0064': { email: 'tarek.nabil@gmail.com',    phone: '+20 100 123 6547', address: '44 Dokki St, Giza' },
+      '#VRX-0063': { email: 'rania.sayed@gmail.com',    phone: '+20 111 234 7658', address: '2 Garden City, Cairo' },
+      '#VRX-0062': { email: 'amr.gamal@gmail.com',      phone: '+20 122 345 8769', address: '17 El Salam, Ismailia' },
+      '#VRX-0061': { email: 'mona.ashraf@gmail.com',    phone: '+20 100 456 9870', address: '8 Smouha, Alexandria' },
+      '#VRX-0060': { email: 'sherif.lotfy@gmail.com',   phone: '+20 115 567 0981', address: '55 Maadi Corniche, Cairo' },
+    };
+
+    // Product image map (first word of product name → image)
+    const productImages = {
+      'Oversized': '../assets/images/imgi_3_ppvk480dusy64lyrjvjq.jpg',
+      'Boxy':      '../assets/images/imgi_6_rwazwuhtasuy3pxvqz2l.jpg',
+      'Sweatpants':'../assets/images/imgi_9_jgjwrghqtypx8kkff9ll.jpg',
+      "Women's":   '../assets/images/imgi_11_gaa3pdynenke2ph1wzhj.jpg',
+    };
+
+    function openOrderDrawer(row) {
+      const cells   = row.cells;
+      const orderId = cells[0].querySelector('.order-id').textContent.trim();
+      const customer= cells[1].textContent.trim();
+      const product = cells[2].textContent.trim();
+      const total   = cells[3].textContent.trim();
+      const status  = cells[4].querySelector('.status-badge').textContent.trim().toLowerCase();
+      const city    = cells[5].textContent.trim();
+      const extras  = orderExtras[orderId] || { email: 'N/A', phone: 'N/A', address: 'N/A' };
+
+      // Parse qty from product string (e.g. "× 2")
+      const qtyMatch = product.match(/×\s*(\d+)/);
+      const qty = qtyMatch ? parseInt(qtyMatch[1]) : 1;
+      const productName = product.replace(/×\s*\d+/, '').trim();
+
+      // Determine size
+      const sizeMatch = product.match(/\/\s*([A-Z]+)/);
+      const size = sizeMatch ? sizeMatch[1] : 'M';
+
+      // Parse subtotal (strip EGP and commas)
+      const subtotalNum = parseInt(total.replace(/[^0-9]/g, ''));
+      const totalNum    = subtotalNum + 60;
+
+      // Pick image
+      const firstWord = productName.split(' ')[0];
+      const imgSrc = productImages[firstWord] || '../assets/images/imgi_3_ppvk480dusy64lyrjvjq.jpg';
+
+      // Populate
+      document.getElementById('order-drawer-title').textContent = 'ORDER ' + orderId;
+      document.getElementById('od-name').textContent    = customer;
+      document.getElementById('od-email').textContent   = extras.email;
+      document.getElementById('od-phone').textContent   = extras.phone;
+      document.getElementById('od-city').textContent    = city;
+      document.getElementById('od-address').textContent = extras.address;
+      document.getElementById('od-ship-city').textContent = city;
+      document.getElementById('od-subtotal').textContent  = 'EGP ' + subtotalNum.toLocaleString();
+      document.getElementById('od-total').textContent     = 'EGP ' + totalNum.toLocaleString();
+
+      // Status select
+      const sel = document.getElementById('od-status-select');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === status) { sel.selectedIndex = i; break; }
+      }
+
+      // Items
+      document.getElementById('od-items').innerHTML = `
+        <div class="modal-order-item">
+          <img src="${imgSrc}" alt="${productName}" class="modal-order-img" />
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;">${productName}</div>
+            <div style="font-size:11px;color:var(--gray);">Size: ${size} &nbsp;·&nbsp; Qty: ${qty}</div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:var(--gold);">${total}</div>
+        </div>`;
+
+      // Open
+      overlay.classList.add('open');
+      drawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderDrawer() {
+      overlay.classList.remove('open');
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    overlay.addEventListener('click', closeOrderDrawer);
+    closeBtn.addEventListener('click', closeOrderDrawer);
+
+    document.querySelectorAll('.btn-view').forEach(btn => {
+      btn.addEventListener('click', function() {
+        openOrderDrawer(this.closest('tr'));
+      });
+    });
+  </script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
+
